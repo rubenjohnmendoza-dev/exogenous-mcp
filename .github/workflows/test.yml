@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: pipx install uv==0.14.0
       - run: npm ci --ignore-scripts
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download TLC and check it
         run: |
           curl -sSfL -o tools/tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
@@ -35,6 +35,16 @@ jobs:
       - run: java -version && nproc
       - run: python3 formal/report.py --check
       - run: python3 formal/check.py --quick
+
+  plans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download TLC and check it
+        run: |
+          curl -sSfL -o tools/tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+          echo "660e7b331afbf57249801377f8352d12d953c838bf94e1dedd6b4c42bc6766c8  tools/tla2tools.jar" | sha256sum -c
       - run: python3 formal/plans.py
       - name: The plans give the same result as the recorded one
         run: |
