@@ -1,5 +1,5 @@
 TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
-Running breadth-first search Model-Checking with fp 58 and seed 8937042861924055197 with 1 worker on 16 cores with 910MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Microsoft 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 119 and seed -5249807823559700162 with 1 worker on 16 cores with 910MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Microsoft 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
 Parsing file Orchestration.tla
 Parsing file Naturals.tla
 Parsing file FiniteSets.tla
@@ -11,9 +11,9 @@ Semantic processing of module FiniteSets
 Semantic processing of module TLC
 Semantic processing of module Orchestration
 Linting of module Orchestration
-Starting... (2026-12-28 10:40:45)
+Starting... (2026-12-28 10:51:28)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-28 10:40:45.
+Finished computing initial states: 1 distinct state generated at 2026-12-28 10:51:28.
 Error: Invariant AuditComplete is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -246,7 +246,7 @@ State 5: <Send(c1,"reserve",o1) line 228, col 3 to line 234, col 99 of module Or
         refund |-> 0,
         recall |-> 0 ] )
 
-State 6: <Next line 286, col 6 to line 286, col 49 of module Orchestration>
+State 6: <Deliver([op |-> "reserve", i |-> o1]) line 244, col 3 to line 254, col 99 of module Orchestration>
 /\ saga = (o1 :> "running")
 /\ approved = {}
 /\ reqs = {[op |-> "reserve", i |-> o1]}
@@ -386,4 +386,4 @@ State 8: <Restart line 197, col 3 to line 199, col 110 of module Orchestration>
 
 1612 states generated, 742 distinct states found, 367 states left on queue.
 The depth of the complete state graph search is 8.
-Finished in 01s at (2026-12-28 10:40:46)
+Finished in 02s at (2026-12-28 10:51:29)

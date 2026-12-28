@@ -315,16 +315,17 @@ CompensationComplete ==
 NoPhantomCompensation == \A i \in Intents, f \in Fwd : ~(eff[i][Undo(f)] > 0 /\ <<f, i>> \in reacted)
 
 \* 6. A child never has more rights than its parent, and only a parent with permission has children.
+ScopeNeverGrows == \A c \in Children : child[c].parent \in Children => child[c].scope \subseteq child[child[c].parent].scope
 NoEscalation ==
-  \A c \in Children : child[c].st # "none" =>
-     IF child[c].parent = "orch" THEN child[c].scope \in Roles
-     ELSE /\ child[child[c].parent].may
-          /\ child[c].scope \subseteq child[child[c].parent].scope
+  /\ ScopeNeverGrows
+  /\ \A c \in Children : child[c].st # "none" =>
+       IF child[c].parent = "orch" THEN child[c].scope \in Roles ELSE child[child[c].parent].may
 
 \* 7. The task never makes more calls than its budget, and no budget appears from nowhere.
 RECURSIVE Granted(_)
 Granted(S) == IF S = {} THEN 0 ELSE LET c == CHOOSE x \in S : TRUE IN child[c].budget + Granted(S \ {c})
-BudgetHolds == spent <= Budget /\ pool + Granted(Children) + spent <= Budget
+CallsWithinBudget == spent <= Budget
+BudgetHolds == CallsWithinBudget /\ pool + Granted(Children) + spent <= Budget
 
 \* 8. Every effect has an entry that was written before it. For an order handed to a person,
 \*    the log never calls something settled that isn't.

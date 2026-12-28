@@ -3,7 +3,7 @@
   python formal/check.py            everything
   python formal/check.py --quick    without the large runs
 """
-import itertools, json, platform, sys
+import hashlib, itertools, json, platform, sys
 from concurrent.futures import ThreadPoolExecutor
 from run import HERE, ROOT, SAFETY, SPEC, cfg, tlc
 from sabotage import SMALL, VARIANTS, broken, run_variant
@@ -25,7 +25,7 @@ def save(name, log): (HERE / "logs").mkdir(exist_ok=True); (HERE / "logs" / f"{n
 
 def main():
     quick = "--quick" in sys.argv
-    out = dict(tlc=None, computer=f"{platform.system()} {platform.release()}, 16 threads", witnesses=[], sabotaged=[], orders=[], liveness=[], safe=[])
+    out = dict(spec_sha256=hashlib.sha256(TEXT.encode()).hexdigest(), tlc=None, computer=f"{platform.system()} {platform.release()}, 16 threads", witnesses=[], sabotaged=[], orders=[], liveness=[], safe=[])
     def witness(w):
         c = {**SMALL, **({"budget": 6, "grant": 3} if w in ("NeverGrandchild", "NeverContended") else {}), **({"intents": 2} if w == "NeverContended" else {})}
         r, _ = tlc(w, TEXT, cfg(**c, invariants=[w], prop=None), 1, heap="1g", timeout=100)

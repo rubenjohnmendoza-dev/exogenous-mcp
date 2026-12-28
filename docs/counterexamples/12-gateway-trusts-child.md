@@ -17,6 +17,6 @@ The counterexample, 4 states long. The table is made from TLC's output, which is
 | Step | Action | What changed |
 |---|---|---|
 | 1 | Start | Nothing has happened yet |
-| 2 | `SpawnByOrchestrator(c1,{"ship", "recall"})` | `pool`: 4 → **2**<br>`child.c1.st`: none → **live**<br>`child.c1.scope`: {} → **{ship, recall}**<br>`child.c1.budget`: 0 → **2**<br>`child.c1.parent`: none → **orch** |
-| 3 | `Send(c1,"ship",o1)` | `reqs`: {} → **{(op: ship, i: o1)}**<br>`spent`: 0 → **1**<br>`child.c1.budget`: 2 → **1** |
-| 4 | `Next` | `resps`: {} → **{(op: ship, i: o1, val: ok)}**<br>`result.o1.ship`: none → **ok**<br>`eff.o1.ship`: 0 → **1** |
+| 2 | `SpawnByOrchestrator(c1,{"ship", "recall"})` | `pool`: 4 → **2**<br>`child.c1.st`: none → **live**<br>`child.c1.scope`: added **recall**<br>`child.c1.scope`: added **ship**<br>`child.c1.budget`: 0 → **2**<br>`child.c1.parent`: none → **orch** |
+| 3 | `Send(c1,"ship",o1)` | `reqs`: added **(op: ship, i: o1)**<br>`spent`: 0 → **1**<br>`child.c1.budget`: 2 → **1** |
+| 4 | `Deliver(ship, o1)` | `resps`: added **(op: ship, i: o1, val: ok)**<br>`result.o1.ship`: none → **ok**<br>`eff.o1.ship`: 0 → **1** |

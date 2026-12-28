@@ -1,5 +1,5 @@
 TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
-Running breadth-first search Model-Checking with fp 45 and seed -6512855660472105302 with 1 worker on 16 cores with 910MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Microsoft 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 112 and seed -4664151281514981228 with 1 worker on 16 cores with 910MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Microsoft 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
 Parsing file Orchestration.tla
 Parsing file Naturals.tla
 Parsing file FiniteSets.tla
@@ -11,9 +11,9 @@ Semantic processing of module FiniteSets
 Semantic processing of module TLC
 Semantic processing of module Orchestration
 Linting of module Orchestration
-Starting... (2026-12-28 10:40:33)
+Starting... (2026-12-28 10:51:17)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-28 10:40:34.
+Finished computing initial states: 1 distinct state generated at 2026-12-28 10:51:17.
 Error: Invariant ApprovalFirst is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -292,7 +292,7 @@ State 6: <Send(c2,"reserve",o1) line 227, col 3 to line 233, col 99 of module Or
         refund |-> 0,
         recall |-> 0 ] )
 
-State 7: <Next line 285, col 6 to line 285, col 49 of module Orchestration>
+State 7: <Deliver([op |-> "reserve", i |-> o1]) line 243, col 3 to line 253, col 99 of module Orchestration>
 /\ saga = (o1 :> "running")
 /\ approved = {}
 /\ reqs = {[op |-> "reserve", i |-> o1]}
@@ -338,7 +338,7 @@ State 7: <Next line 285, col 6 to line 285, col 49 of module Orchestration>
         refund |-> 0,
         recall |-> 0 ] )
 
-State 8: <Next line 284, col 6 to line 284, col 51 of module Orchestration>
+State 8: <Receive([op |-> "reserve", i |-> o1, val |-> "ok"]) line 177, col 3 to line 180, col 114 of module Orchestration>
 /\ saga = (o1 :> "running")
 /\ approved = {}
 /\ reqs = {[op |-> "reserve", i |-> o1]}
@@ -476,7 +476,7 @@ State 10: <Send(c2,"charge",o1) line 227, col 3 to line 233, col 99 of module Or
         refund |-> 0,
         recall |-> 0 ] )
 
-State 11: <Next line 285, col 6 to line 285, col 49 of module Orchestration>
+State 11: <Deliver([op |-> "charge", i |-> o1]) line 243, col 3 to line 253, col 99 of module Orchestration>
 /\ saga = (o1 :> "running")
 /\ approved = {}
 /\ reqs = {[op |-> "reserve", i |-> o1], [op |-> "charge", i |-> o1]}
@@ -523,7 +523,7 @@ State 11: <Next line 285, col 6 to line 285, col 49 of module Orchestration>
         refund |-> 0,
         recall |-> 0 ] )
 
-State 12: <Next line 284, col 6 to line 284, col 51 of module Orchestration>
+State 12: <Receive([op |-> "charge", i |-> o1, val |-> "ok"]) line 177, col 3 to line 180, col 114 of module Orchestration>
 /\ saga = (o1 :> "running")
 /\ approved = {}
 /\ reqs = {[op |-> "reserve", i |-> o1], [op |-> "charge", i |-> o1]}
@@ -666,7 +666,7 @@ State 14: <Send(c1,"ship",o1) line 227, col 3 to line 233, col 99 of module Orch
         refund |-> 0,
         recall |-> 0 ] )
 
-State 15: <Next line 285, col 6 to line 285, col 49 of module Orchestration>
+State 15: <Deliver([op |-> "ship", i |-> o1]) line 243, col 3 to line 253, col 99 of module Orchestration>
 /\ saga = (o1 :> "running")
 /\ approved = {}
 /\ reqs = { [op |-> "ship", i |-> o1],
@@ -718,4 +718,4 @@ State 15: <Next line 285, col 6 to line 285, col 49 of module Orchestration>
 
 16318 states generated, 4135 distinct states found, 796 states left on queue.
 The depth of the complete state graph search is 15.
-Finished in 02s at (2026-12-28 10:40:35)
+Finished in 02s at (2026-12-28 10:51:19)

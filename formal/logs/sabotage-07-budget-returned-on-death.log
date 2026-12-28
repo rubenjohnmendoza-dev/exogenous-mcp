@@ -1,5 +1,5 @@
 TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
-Running breadth-first search Model-Checking with fp 8 and seed 8569899849565425447 with 1 worker on 16 cores with 910MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Microsoft 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 85 and seed -4980660330406284016 with 1 worker on 16 cores with 910MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Microsoft 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
 Parsing file Orchestration.tla
 Parsing file Naturals.tla
 Parsing file FiniteSets.tla
@@ -11,10 +11,11 @@ Semantic processing of module FiniteSets
 Semantic processing of module TLC
 Semantic processing of module Orchestration
 Linting of module Orchestration
-Starting... (2026-12-28 10:40:37)
+Starting... (2026-12-28 10:51:20)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-28 10:40:37.
-Error: Invariant BudgetHolds is violated.
+Finished computing initial states: 1 distinct state generated at 2026-12-28 10:51:20.
+Progress(11) at 2026-12-28 10:51:23: 54,895 states generated (54,895 s/min), 14,931 distinct states found (14,931 ds/min), 6,250 states left on queue.
+Error: Invariant CallsWithinBudget is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
 /\ saga = (o1 :> "idle")
@@ -68,14 +69,118 @@ State 1: <Initial predicate>
         refund |-> 0,
         recall |-> 0 ] )
 
-State 2: <SpawnByOrchestrator(c1,{"reserve", "charge", "release", "refund"}) line 205, col 3 to line 208, col 106 of module Orchestration>
-/\ saga = (o1 :> "idle")
+State 2: <Start(o1) line 112, col 3 to line 114, col 113 of module Orchestration>
+/\ saga = (o1 :> "running")
 /\ approved = {}
 /\ reqs = {}
 /\ resps = {}
 /\ log = ( o1 :>
       [ ship |-> "none",
         reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 4
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 0
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] @@
+  c2 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] @@
+  c3 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 3: <IntendStep(o1,"reserve") line 117, col 3 to line 121, col 114 of module Orchestration>
+/\ saga = (o1 :> "running")
+/\ approved = {}
+/\ reqs = {}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "pending",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 4
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 0
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] @@
+  c2 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] @@
+  c3 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 4: <SpawnByOrchestrator(c1,{"reserve", "charge", "release", "refund"}) line 205, col 3 to line 208, col 106 of module Orchestration>
+/\ saga = (o1 :> "running")
+/\ approved = {}
+/\ reqs = {}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "pending",
         charge |-> "none",
         release |-> "none",
         refund |-> "none",
@@ -120,20 +225,20 @@ State 2: <SpawnByOrchestrator(c1,{"reserve", "charge", "release", "refund"}) lin
         refund |-> 0,
         recall |-> 0 ] )
 
-State 3: <SpawnByChild(c1,c2,{"reserve", "release"}) line 213, col 3 to line 217, col 112 of module Orchestration>
-/\ saga = (o1 :> "idle")
+State 5: <SpawnByOrchestrator(c2,{"reserve", "charge", "release", "refund"}) line 205, col 3 to line 208, col 106 of module Orchestration>
+/\ saga = (o1 :> "running")
 /\ approved = {}
 /\ reqs = {}
 /\ resps = {}
 /\ log = ( o1 :>
       [ ship |-> "none",
-        reserve |-> "none",
+        reserve |-> "pending",
         charge |-> "none",
         release |-> "none",
         refund |-> "none",
         recall |-> "none" ] )
 /\ parts = 0
-/\ pool = 2
+/\ pool = 0
 /\ part = {}
 /\ crashes = 0
 /\ up = TRUE
@@ -148,15 +253,15 @@ State 3: <SpawnByChild(c1,c2,{"reserve", "release"}) line 213, col 3 to line 217
 /\ child = ( c1 :>
       [ st |-> "live",
         scope |-> {"reserve", "charge", "release", "refund"},
-        budget |-> 1,
+        budget |-> 2,
         parent |-> "orch",
         may |-> TRUE ] @@
   c2 :>
       [ st |-> "live",
-        scope |-> {"reserve", "release"},
-        budget |-> 1,
-        parent |-> c1,
-        may |-> FALSE ] @@
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 2,
+        parent |-> "orch",
+        may |-> TRUE ] @@
   c3 :>
       [ st |-> "none",
         scope |-> {},
@@ -172,24 +277,76 @@ State 3: <SpawnByChild(c1,c2,{"reserve", "release"}) line 213, col 3 to line 217
         refund |-> 0,
         recall |-> 0 ] )
 
-State 4: <ChildDies(c1) line 221, col 3 to line 224, col 106 of module Orchestration>
-/\ saga = (o1 :> "idle")
+State 6: <Send(c1,"reserve",o1) line 229, col 3 to line 235, col 99 of module Orchestration>
+/\ saga = (o1 :> "running")
 /\ approved = {}
-/\ reqs = {}
+/\ reqs = {[op |-> "reserve", i |-> o1]}
 /\ resps = {}
 /\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "pending",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 0
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 1
+/\ result = ( o1 :>
       [ ship |-> "none",
         reserve |-> "none",
         charge |-> "none",
         release |-> "none",
         refund |-> "none",
         recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 1,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c2 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 2,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c3 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 7: <ChildDies(c1) line 221, col 3 to line 224, col 106 of module Orchestration>
+/\ saga = (o1 :> "running")
+/\ approved = {}
+/\ reqs = {[op |-> "reserve", i |-> o1]}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "pending",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
 /\ parts = 0
-/\ pool = 4
+/\ pool = 2
 /\ part = {}
 /\ crashes = 0
 /\ up = TRUE
-/\ spent = 0
+/\ spent = 1
 /\ result = ( o1 :>
       [ ship |-> "none",
         reserve |-> "none",
@@ -205,10 +362,10 @@ State 4: <ChildDies(c1) line 221, col 3 to line 224, col 106 of module Orchestra
         may |-> TRUE ] @@
   c2 :>
       [ st |-> "live",
-        scope |-> {"reserve", "release"},
-        budget |-> 1,
-        parent |-> c1,
-        may |-> FALSE ] @@
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 2,
+        parent |-> "orch",
+        may |-> TRUE ] @@
   c3 :>
       [ st |-> "none",
         scope |-> {},
@@ -224,6 +381,266 @@ State 4: <ChildDies(c1) line 221, col 3 to line 224, col 106 of module Orchestra
         refund |-> 0,
         recall |-> 0 ] )
 
-150 states generated, 95 distinct states found, 68 states left on queue.
-The depth of the complete state graph search is 4.
-Finished in 02s at (2026-12-28 10:40:38)
+State 8: <SpawnByOrchestrator(c3,{"reserve", "charge", "release", "refund"}) line 205, col 3 to line 208, col 106 of module Orchestration>
+/\ saga = (o1 :> "running")
+/\ approved = {}
+/\ reqs = {[op |-> "reserve", i |-> o1]}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "pending",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 0
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 1
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "dead",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 0,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c2 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 2,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c3 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 2,
+        parent |-> "orch",
+        may |-> TRUE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 9: <Send(c2,"reserve",o1) line 229, col 3 to line 235, col 99 of module Orchestration>
+/\ saga = (o1 :> "running")
+/\ approved = {}
+/\ reqs = {[op |-> "reserve", i |-> o1]}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "pending",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 0
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 2
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "dead",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 0,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c2 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 1,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c3 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 2,
+        parent |-> "orch",
+        may |-> TRUE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 10: <Send(c2,"reserve",o1) line 229, col 3 to line 235, col 99 of module Orchestration>
+/\ saga = (o1 :> "running")
+/\ approved = {}
+/\ reqs = {[op |-> "reserve", i |-> o1]}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "pending",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 0
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 3
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "dead",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 0,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c2 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 0,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c3 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 2,
+        parent |-> "orch",
+        may |-> TRUE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 11: <Send(c3,"reserve",o1) line 229, col 3 to line 235, col 99 of module Orchestration>
+/\ saga = (o1 :> "running")
+/\ approved = {}
+/\ reqs = {[op |-> "reserve", i |-> o1]}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "pending",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 0
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 4
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "dead",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 0,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c2 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 0,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c3 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 1,
+        parent |-> "orch",
+        may |-> TRUE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 12: <Send(c3,"reserve",o1) line 229, col 3 to line 235, col 99 of module Orchestration>
+/\ saga = (o1 :> "running")
+/\ approved = {}
+/\ reqs = {[op |-> "reserve", i |-> o1]}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "pending",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 0
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 5
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "dead",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 0,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c2 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 0,
+        parent |-> "orch",
+        may |-> TRUE ] @@
+  c3 :>
+      [ st |-> "live",
+        scope |-> {"reserve", "charge", "release", "refund"},
+        budget |-> 0,
+        parent |-> "orch",
+        may |-> TRUE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+78221 states generated, 19738 distinct states found, 7004 states left on queue.
+The depth of the complete state graph search is 12.
+Finished in 05s at (2026-12-28 10:51:24)
