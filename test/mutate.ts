@@ -1,11 +1,8 @@
-/** Sabotage check: break the probe in one place at a time, in a copy, and require a test to fail. */
-import { spawn } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+/** Sabotage check of the probe (Phase B). */
+import { sabotage, type Mutant } from "./sabotage.ts";
 
 const W = "src/probe/transport.ts", H = "src/probe/harness.ts", O = "src/probe/oracle.ts", I = "src/probe/infer.ts", C = "src/mocks/counterparty.ts";
-const mutants: [name: string, file: string, from: string, to: string][] = [
+const mutants: Mutant[] = [
   // Fault injection
   ["duplicate delivery is switched off", W, 'if (fault === "deliver-twice") await this.inner.send(m);', ""],
   ["answers are never lost", W, "this.lost.add(m.id);", ""],
@@ -58,31 +55,4 @@ const mutants: [name: string, file: string, from: string, to: string][] = [
   ["late duplicates aren't listed", I, "&& c.late_duplicate_changes_state === true) out.push", "&& false) out.push"],
 ];
 
-const root = mkdtempSync(join(tmpdir(), "probe-mutate-")), quick = ["test/infer.test.ts", "test/harness.test.ts"], full = ["test/truth.test.ts"];
-const passes = (dir: string, files: string[]) => new Promise<boolean>((done) => {
-  // A broken probe that hangs has been noticed too.
-  const p = spawn(process.execPath, ["--test", ...files], { cwd: dir, stdio: "ignore" }), t = setTimeout(() => p.kill(), 90_000);
-  p.on("exit", (code) => { clearTimeout(t); done(code === 0); });
-});
-function copy(id: string): string {
-  const dir = join(root, id);
-  for (const d of ["src", "test", "package.json"]) cpSync(d, join(dir, d), { recursive: true });
-  symlinkSync(join(process.cwd(), "node_modules"), join(dir, "node_modules"), "junction");
-  return dir;
-}
-const survived: string[] = [];
-try {
-  if (!(await passes(copy("control"), [...quick, ...full]))) throw new Error("the unbroken copy fails its own tests, so nothing can be concluded");
-  const queue = [...mutants.entries()];
-  await Promise.all(Array.from({ length: 5 }, async () => {
-    for (let job = queue.shift(); job; job = queue.shift()) {
-      const [i, [name, file, from, to]] = job, dir = copy(String(i)), path = join(dir, file), before = readFileSync(path, "utf8").replaceAll("\r\n", "\n"), n = before.split(from).length - 1;
-      if (n !== 1) throw new Error(`"${name}": the text to break must occur exactly once in ${file}, found ${n}`);
-      writeFileSync(path, before.replace(from, () => to));
-      if ((await passes(dir, quick)) && (await passes(dir, full))) survived.push(name);
-    }
-  }));
-} finally { rmSync(root, { recursive: true, force: true, maxRetries: 40, retryDelay: 200 }); }
-console.log(`${mutants.length - survived.length} of ${mutants.length} sabotaged versions were caught`);
-for (const s of survived) console.log(`  NOT caught: ${s}`);
-process.exitCode = survived.length ? 1 : 0;
+await sabotage(mutants, [["test/infer.test.ts", "test/harness.test.ts"], ["test/truth.test.ts"]], 5);

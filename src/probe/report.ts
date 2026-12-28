@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import type { Declared, Row, Trial } from "./harness.ts";
 import { compare, FIELDS, infer, review, type Contract } from "./infer.ts";
+import { POLICIES, resolve } from "./policy.ts";
 
 const RAW = "data/probe-raw.jsonl", DOC = "docs/probe-results.md";
 const lf = (s: string) => s.replaceAll("\r\n", "\n");
@@ -24,7 +25,7 @@ export function outputs(rows: Row[]): { files: Record<string, string>; tables: R
     "data/contracts.json": JSON.stringify(all.map((c) => ({ ...c, declared: declared.find((d) => d.server === c.server && d.tool === c.tool)!.annotations })), null, 1) + "\n",
     "data/contracts.csv": csv(["server", "tool", "official", "probed", "key_parameter", ...FIELDS, "declared_idempotentHint", "declared_destructiveHint", "declared_readOnlyHint"], all.map((c) => [c.server, c.tool, c.official, c.probed, c.key_parameter, ...FIELDS.map((f) => c[f]), hint(c, "idempotentHint"), hint(c, "destructiveHint"), hint(c, "readOnlyHint")])),
     "data/mismatches.csv": csv(["server", "tool", "hint", "declared", "observed", "kind", "case", "evidence"], odd.map((m) => [m.server, m.tool, m.hint, m.declared, m.observed, m.kind, m.case, m.evidence])),
-    "data/review.csv": csv(["rule", "server", "tool", "why", "decision"], people.filter((p) => p.official).map((p) => [p.rule, p.server, p.tool, p.why, ""])),
+    "data/review.csv": csv(["rule", "server", "tool", "why", "policy_resolution", "decision"], people.filter((p) => p.official).map((p) => [p.rule, p.server, p.tool, p.why, resolve(p), ""])),
   };
   const columns: [string, (c: Contract) => unknown][] = [
     ["Accepts a key", (c) => word(c.accepts_idempotency_key)], ["Lookup", (c) => word(c.has_outcome_lookup)], ["Undo", (c) => word(c.has_compensation_or_undo)], ["Prompt repeat has an extra effect", (c) => word(c.duplicate_effect_on_retry_without_key)],
@@ -36,6 +37,7 @@ export function outputs(rows: Row[]): { files: Record<string, string>; tables: R
     return [server, `\`${tool}\``, c, serial.length, clean.length, r.length - serial.length - clean.length] as const;
   });
   const tables = {
+    policy: md(["Rule", "Policy", "What the system does", "Rows"], Object.entries(POLICIES).map(([n, p]) => [n, `\`${p.id}\``, p.text, people.filter((x) => x.official && x.rule === Number(n)).length])),
     races: md(["Server", "Tool", "Case", "As if one after the other", "One call refused, nothing left behind", "Wrong result"], races.filter((r) => r[4] + r[5] > 0).map((r) => [...r])),
     servers: md(["Server", "Package and version", "Reported by the server", "Write tools probed", "Trials"], [...new Set(declared.filter((d) => d.official).map((d) => d.server))].map((s) => { const d = declared.find((x) => x.server === s)!; return [s, `\`${d.package}\` ${d.version}`, d.reported, `${done.filter((c) => c.server === s).length} of ${official.filter((c) => c.server === s).length}`, trials.filter((t) => t.server === s).length]; })
       .concat([[`${new Set(mocks.map((c) => c.server)).size} mock profiles`, "this repository", "-", `${mocks.filter((c) => c.probed).length} of ${mocks.length}`, trials.filter((t) => t.server.startsWith("mock")).length], ["**Total**", "", "", `${all.filter((c) => c.probed).length} of ${all.length}`, trials.length]])),

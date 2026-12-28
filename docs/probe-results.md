@@ -179,7 +179,7 @@ These are invented, and their true contracts are written in [a test](../test/tru
 
 ## Rows for a person
 
-The rules don't decide these. The same list is in [review.csv](../data/review.csv), with an empty column for a decision.
+The rules don't decide these. The same list is in [review.csv](../data/review.csv), with the policy that Phase C applies to each row, and an empty column for your own decision.
 
 <!-- review -->
 | Rule | Server | Tool | Why a person should look |
@@ -203,6 +203,22 @@ The rules don't decide these. The same list is in [review.csv](../data/review.cs
 3. `destructiveHint: false` looks wrong, but the specification doesn't define "destructive update" exactly.
 4. A field is `partial`, `varies` or `untestable`.
 5. The idempotency claim holds for a prompt repeat and not for a late one.
+
+### What the system does with them
+
+Phase C can't wait for a person on every row, so each rule has a fixed, conservative policy ([policy.ts](../src/probe/policy.ts)). These are choices, not facts. Observed behaviour decides, and a declared hint never makes anything less strict.
+
+<!-- policy -->
+| Rule | Policy | What the system does | Rows |
+| --- | --- | --- | --- |
+| 1 | `undo-needs-snapshot` | The undo counts only in a plan that reads and stores the old value before the effect. Without that, the tool is treated as having no undo. | 7 |
+| 2 | `ignore-disagreeing-hints` | The hints are ignored. All these tools get the same treatment, because they behaved the same: a prompt repeat changes nothing, a late one may, and an error on a retry doesn't mean that the first call failed. | 1 |
+| 3 | `observed-change-is-destructive` | A tool that was seen to replace or remove something is treated as destructive, whatever it declares. | 1 |
+| 4 | `partial-is-no` | A capability that works only in some cases is treated as missing. A partial undo is no undo. If a tool sometimes refuses one of two calls in a race, calls to it are sent one at a time. | 2 |
+| 5 | `idempotent-hint-is-not-a-licence` | The hint doesn't permit a blind retry. A repeat from the agent is recognised and not sent again, and after a lost answer the plan looks before it retries. | 14 |
+<!-- /policy -->
+
+Two more unknowns are settled the same way. A tool whose visibility to outsiders is `unknown` counts as visible, unless the workflow says that its data is private. A tool that wasn't probed isn't used at all.
 
 ## Limits
 

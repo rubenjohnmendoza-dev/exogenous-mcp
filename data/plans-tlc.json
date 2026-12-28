@@ -1,0 +1,1410 @@
+[
+ {
+  "id": "d01 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.9,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d01 repaired",
+  "safe": true,
+  "distinct": 1716,
+  "generated": 2572,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.4,
+  "typescript": {
+   "safe": true,
+   "states": 1716,
+   "depth": 17,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d02 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.0,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d02 repaired",
+  "safe": true,
+  "distinct": 384,
+  "generated": 583,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.0,
+  "typescript": {
+   "safe": true,
+   "states": 384,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d03 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.9,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 3,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d03 repaired",
+  "safe": true,
+  "distinct": 321,
+  "generated": 490,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.0,
+  "typescript": {
+   "safe": true,
+   "states": 321,
+   "depth": 13,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d04 as given",
+  "safe": false,
+  "distinct": 2,
+  "generated": 2,
+  "traceLength": 2,
+  "invariant": "ApprovalFirst",
+  "seconds": 2.0,
+  "typescript": {
+   "safe": false,
+   "states": 2,
+   "depth": 2,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d04 repaired",
+  "safe": true,
+  "distinct": 99,
+  "generated": 163,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.0,
+  "typescript": {
+   "safe": true,
+   "states": 99,
+   "depth": 8,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d05 as given",
+  "safe": false,
+  "distinct": 7,
+  "generated": 11,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.5,
+  "typescript": {
+   "safe": false,
+   "states": 7,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d05 repaired",
+  "safe": true,
+  "distinct": 21,
+  "generated": 37,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.2,
+  "typescript": {
+   "safe": true,
+   "states": 21,
+   "depth": 5,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d06 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.8,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d06 repaired",
+  "safe": true,
+  "distinct": 2013,
+  "generated": 2984,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.4,
+  "typescript": {
+   "safe": true,
+   "states": 2013,
+   "depth": 16,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d07 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 6,
+  "traceLength": 2,
+  "invariant": "RightResult",
+  "seconds": 2.3,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 2,
+   "invariant": "RightResult"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d07 repaired",
+  "safe": true,
+  "distinct": 21,
+  "generated": 37,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.1,
+  "typescript": {
+   "safe": true,
+   "states": 21,
+   "depth": 5,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d08 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.4,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d08 repaired",
+  "safe": true,
+  "distinct": 384,
+  "generated": 583,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.3,
+  "typescript": {
+   "safe": true,
+   "states": 384,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d09 as given",
+  "safe": false,
+  "distinct": 7,
+  "generated": 11,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.0,
+  "typescript": {
+   "safe": false,
+   "states": 7,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d09 repaired",
+  "safe": true,
+  "distinct": 21,
+  "generated": 37,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.2,
+  "typescript": {
+   "safe": true,
+   "states": 21,
+   "depth": 5,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d10 as given",
+  "safe": false,
+  "distinct": 2,
+  "generated": 2,
+  "traceLength": 2,
+  "invariant": "ApprovalFirst",
+  "seconds": 2.4,
+  "typescript": {
+   "safe": false,
+   "states": 2,
+   "depth": 2,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d10 last attempt",
+  "safe": false,
+  "distinct": 21,
+  "generated": 30,
+  "traceLength": 5,
+  "invariant": "NoFalseNotice",
+  "seconds": 2.4,
+  "typescript": {
+   "safe": false,
+   "states": 21,
+   "depth": 5,
+   "invariant": "NoFalseNotice"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d11 as given",
+  "safe": false,
+  "distinct": 7,
+  "generated": 11,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.5,
+  "typescript": {
+   "safe": false,
+   "states": 7,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d11 repaired",
+  "safe": true,
+  "distinct": 21,
+  "generated": 37,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.6,
+  "typescript": {
+   "safe": true,
+   "states": 21,
+   "depth": 5,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d12 as given",
+  "safe": false,
+  "distinct": 2,
+  "generated": 2,
+  "traceLength": 2,
+  "invariant": "ApprovalFirst",
+  "seconds": 2.3,
+  "typescript": {
+   "safe": false,
+   "states": 2,
+   "depth": 2,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d12 repaired",
+  "safe": true,
+  "distinct": 12,
+  "generated": 17,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.3,
+  "typescript": {
+   "safe": true,
+   "states": 12,
+   "depth": 4,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d13 as given",
+  "safe": false,
+  "distinct": 7,
+  "generated": 11,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.5,
+  "typescript": {
+   "safe": false,
+   "states": 7,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d13 repaired",
+  "safe": true,
+  "distinct": 21,
+  "generated": 37,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.0,
+  "typescript": {
+   "safe": true,
+   "states": 21,
+   "depth": 5,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "d14 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.2,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 3,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "d14 repaired",
+  "safe": true,
+  "distinct": 321,
+  "generated": 490,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.1,
+  "typescript": {
+   "safe": true,
+   "states": 321,
+   "depth": 13,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h01 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.2,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "RightResult"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h01 repaired",
+  "safe": true,
+  "distinct": 2544,
+  "generated": 4901,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 3.3,
+  "typescript": {
+   "safe": true,
+   "states": 2544,
+   "depth": 17,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h02 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.4,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h02 repaired",
+  "safe": true,
+  "distinct": 21561,
+  "generated": 36194,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 5.1,
+  "typescript": {
+   "safe": true,
+   "states": 21561,
+   "depth": 21,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h03 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 6,
+  "traceLength": 2,
+  "invariant": "RightResult",
+  "seconds": 2.7,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 2,
+   "invariant": "RightResult"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h03 repaired",
+  "safe": true,
+  "distinct": 384,
+  "generated": 581,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.3,
+  "typescript": {
+   "safe": true,
+   "states": 384,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h04 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.2,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 3,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h04 repaired",
+  "safe": true,
+  "distinct": 309,
+  "generated": 467,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.2,
+  "typescript": {
+   "safe": true,
+   "states": 309,
+   "depth": 13,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h05 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 2.2,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 3,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h05 repaired",
+  "safe": true,
+  "distinct": 87,
+  "generated": 139,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 2.0,
+  "typescript": {
+   "safe": true,
+   "states": 87,
+   "depth": 8,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h06 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.9,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h06 repaired",
+  "safe": true,
+  "distinct": 148,
+  "generated": 222,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.8,
+  "typescript": {
+   "safe": true,
+   "states": 148,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h07 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h07 repaired",
+  "safe": true,
+  "distinct": 132,
+  "generated": 232,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.8,
+  "typescript": {
+   "safe": true,
+   "states": 132,
+   "depth": 9,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h08 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.8,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 3,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h08 repaired",
+  "safe": true,
+  "distinct": 321,
+  "generated": 490,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.9,
+  "typescript": {
+   "safe": true,
+   "states": 321,
+   "depth": 13,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h09 as given",
+  "safe": false,
+  "distinct": 7,
+  "generated": 11,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.9,
+  "typescript": {
+   "safe": false,
+   "states": 7,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h09 repaired",
+  "safe": true,
+  "distinct": 21,
+  "generated": 37,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 21,
+   "depth": 5,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h10 as given",
+  "safe": false,
+  "distinct": 2,
+  "generated": 2,
+  "traceLength": 2,
+  "invariant": "ApprovalFirst",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 2,
+   "depth": 2,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h10 repaired",
+  "safe": true,
+  "distinct": 12,
+  "generated": 17,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 12,
+   "depth": 4,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h11 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h11 repaired",
+  "safe": true,
+  "distinct": 384,
+  "generated": 581,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 384,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h12 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 3,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h12 repaired",
+  "safe": true,
+  "distinct": 321,
+  "generated": 490,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.8,
+  "typescript": {
+   "safe": true,
+   "states": 321,
+   "depth": 13,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h13 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h13 repaired",
+  "safe": true,
+  "distinct": 384,
+  "generated": 581,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.6,
+  "typescript": {
+   "safe": true,
+   "states": 384,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h14 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.6,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h14 repaired",
+  "safe": true,
+  "distinct": 132,
+  "generated": 232,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.6,
+  "typescript": {
+   "safe": true,
+   "states": 132,
+   "depth": 9,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h15 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.6,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h15 repaired",
+  "safe": true,
+  "distinct": 384,
+  "generated": 581,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 384,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h16 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 6,
+  "traceLength": 2,
+  "invariant": "RightResult",
+  "seconds": 1.8,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 2,
+   "invariant": "RightResult"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h16 repaired",
+  "safe": true,
+  "distinct": 21,
+  "generated": 37,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.8,
+  "typescript": {
+   "safe": true,
+   "states": 21,
+   "depth": 5,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h17 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.8,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "RightResult"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h17 repaired",
+  "safe": true,
+  "distinct": 384,
+  "generated": 581,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 384,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h18 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h18 repaired",
+  "safe": true,
+  "distinct": 132,
+  "generated": 232,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 132,
+   "depth": 9,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h19 as given",
+  "safe": false,
+  "distinct": 7,
+  "generated": 11,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.6,
+  "typescript": {
+   "safe": false,
+   "states": 7,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h19 repaired",
+  "safe": true,
+  "distinct": 21,
+  "generated": 37,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.8,
+  "typescript": {
+   "safe": true,
+   "states": 21,
+   "depth": 5,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h20 as given",
+  "safe": false,
+  "distinct": 2,
+  "generated": 2,
+  "traceLength": 2,
+  "invariant": "ApprovalFirst",
+  "seconds": 1.8,
+  "typescript": {
+   "safe": false,
+   "states": 2,
+   "depth": 2,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h20 repaired",
+  "safe": true,
+  "distinct": 321,
+  "generated": 490,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.8,
+  "typescript": {
+   "safe": true,
+   "states": 321,
+   "depth": 13,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h21 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h21 repaired",
+  "safe": true,
+  "distinct": 2652,
+  "generated": 3983,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 2652,
+   "depth": 17,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h22 as given",
+  "safe": false,
+  "distinct": 2,
+  "generated": 2,
+  "traceLength": 2,
+  "invariant": "ApprovalFirst",
+  "seconds": 1.6,
+  "typescript": {
+   "safe": false,
+   "states": 2,
+   "depth": 2,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h22 last attempt",
+  "safe": false,
+  "distinct": 35,
+  "generated": 57,
+  "traceLength": 6,
+  "invariant": "NothingLeft",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 34,
+   "depth": 6,
+   "invariant": "NothingLeft"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h23 as given",
+  "safe": false,
+  "distinct": 2,
+  "generated": 2,
+  "traceLength": 2,
+  "invariant": "ApprovalFirst",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 2,
+   "depth": 2,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h23 last attempt",
+  "safe": false,
+  "distinct": 35,
+  "generated": 57,
+  "traceLength": 6,
+  "invariant": "NothingLeft",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 34,
+   "depth": 6,
+   "invariant": "NothingLeft"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h24 as given",
+  "safe": false,
+  "distinct": 2,
+  "generated": 2,
+  "traceLength": 2,
+  "invariant": "ApprovalFirst",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 2,
+   "depth": 2,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h24 last attempt",
+  "safe": false,
+  "distinct": 36,
+  "generated": 69,
+  "traceLength": 6,
+  "invariant": "NothingLeft",
+  "seconds": 1.8,
+  "typescript": {
+   "safe": false,
+   "states": 32,
+   "depth": 6,
+   "invariant": "NothingLeft"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h25 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 3,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h25 repaired",
+  "safe": true,
+  "distinct": 321,
+  "generated": 490,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 321,
+   "depth": 13,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h26 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h26 repaired",
+  "safe": true,
+  "distinct": 384,
+  "generated": 581,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 384,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h27 as given",
+  "safe": false,
+  "distinct": 7,
+  "generated": 11,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 7,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h27 repaired",
+  "safe": true,
+  "distinct": 21,
+  "generated": 37,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 21,
+   "depth": 5,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h28 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 6,
+   "depth": 3,
+   "invariant": "ApprovalFirst"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h28 repaired",
+  "safe": true,
+  "distinct": 321,
+  "generated": 490,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.7,
+  "typescript": {
+   "safe": true,
+   "states": 321,
+   "depth": 13,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h29 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.7,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h29 repaired",
+  "safe": true,
+  "distinct": 1716,
+  "generated": 2570,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.6,
+  "typescript": {
+   "safe": true,
+   "states": 1716,
+   "depth": 17,
+   "invariant": null
+  },
+  "agrees": true
+ },
+ {
+  "id": "h30 as given",
+  "safe": false,
+  "distinct": 6,
+  "generated": 10,
+  "traceLength": 3,
+  "invariant": "AtMostOnce",
+  "seconds": 1.6,
+  "typescript": {
+   "safe": false,
+   "states": 10,
+   "depth": 3,
+   "invariant": "AtMostOnce"
+  },
+  "agrees": true
+ },
+ {
+  "id": "h30 repaired",
+  "safe": true,
+  "distinct": 384,
+  "generated": 583,
+  "traceLength": null,
+  "invariant": null,
+  "seconds": 1.5,
+  "typescript": {
+   "safe": true,
+   "states": 384,
+   "depth": 12,
+   "invariant": null
+  },
+  "agrees": true
+ }
+]

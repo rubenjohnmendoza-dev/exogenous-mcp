@@ -1,0 +1,3815 @@
+[
+ {
+  "scenario": "d01",
+  "set": "dev",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "book: sqlite write_query",
+   "ship: mock-irreversible/honest send_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "book",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person says no",
+     "book: Nothing to undo here",
+     "reserve: Undo: works",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "book",
+    "because": "RightResult",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person says no",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person says no",
+     "book: Undo: works, answer lost",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 24,
+  "states": 1716
+ },
+ {
+  "scenario": "d02",
+  "set": "dev",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 12,
+  "states": 384
+ },
+ {
+  "scenario": "d03",
+  "set": "dev",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "ship: mock-irreversible/honest send_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "reserve: Send: works",
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person says no",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 321
+ },
+ {
+  "scenario": "d04",
+  "set": "dev",
+  "steps": [
+   "ship: mock-irreversible/recall send_shipment",
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "book",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "reorder",
+    "step": "ship",
+    "because": "NothingLeft",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "book: Send: refused",
+     "ship: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "book",
+    "because": "NothingLeft",
+    "trace": [
+     "book: Send: works",
+     "ship: A person says no",
+     "book: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "book",
+    "because": "RightResult",
+    "trace": [
+     "book: Send: works",
+     "ship: A person says no",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "ship: A person says no",
+     "book: Undo: works, answer lost",
+     "book: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 18,
+  "states": 99
+ },
+ {
+  "scenario": "d05",
+  "set": "dev",
+  "steps": [
+   "write: filesystem write_file"
+  ],
+  "status": "repaired",
+  "order": [
+   "write"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "write",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "write: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "write",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works, answer lost",
+     "write: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 5,
+  "states": 21
+ },
+ {
+  "scenario": "d06",
+  "set": "dev",
+  "steps": [
+   "reserve: mock-reversible/slow reserve_stock",
+   "book: sqlite write_query",
+   "log: filesystem append_file"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book",
+   "log"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "log: Send: works",
+     "log: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "log: Send: works, answer lost",
+     "log: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "book",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "log: Send: refused",
+     "book: Nothing to undo here",
+     "reserve: Undo: works",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "book",
+    "because": "RightResult",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "log: Send: refused",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "log: Send: refused",
+     "book: Undo: works, answer lost",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "log: Send: refused",
+     "book: Undo: works",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 22,
+  "states": 2013
+ },
+ {
+  "scenario": "d07",
+  "set": "dev",
+  "steps": [
+   "reserve: mock-reversible/racy reserve_stock"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve"
+  ],
+  "applied": [
+   {
+    "operator": "one-at-a-time",
+    "step": "reserve",
+    "because": "RightResult",
+    "trace": [
+     "reserve: Send: another call collides, and the effect is lost"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 7,
+  "states": 21
+ },
+ {
+  "scenario": "d08",
+  "set": "dev",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 12,
+  "states": 384
+ },
+ {
+  "scenario": "d09",
+  "set": "dev",
+  "steps": [
+   "log: filesystem append_file"
+  ],
+  "status": "repaired",
+  "order": [
+   "log"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works",
+     "log: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works, answer lost",
+     "log: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 5,
+  "states": 21
+ },
+ {
+  "scenario": "d10",
+  "set": "dev",
+  "steps": [
+   "ship: mock-irreversible/early-notice send_shipment"
+  ],
+  "status": "no safe plan",
+  "order": [
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": "ship tells outsiders before it is certain that it will happen",
+  "variantsTried": 1,
+  "checks": 4,
+  "states": 21
+ },
+ {
+  "scenario": "d11",
+  "set": "dev",
+  "steps": [
+   "log: filesystem append_file"
+  ],
+  "status": "repaired",
+  "order": [
+   "log"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works",
+     "log: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works, answer lost",
+     "log: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 5,
+  "states": 21
+ },
+ {
+  "scenario": "d12",
+  "set": "dev",
+  "steps": [
+   "commit: git git_commit"
+  ],
+  "status": "repaired",
+  "order": [
+   "commit"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "commit",
+    "because": "ApprovalFirst",
+    "trace": [
+     "commit: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "commit",
+    "because": "AtMostOnce",
+    "trace": [
+     "commit: A person approves",
+     "commit: Send: works",
+     "commit: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "commit",
+    "because": "AtMostOnce",
+    "trace": [
+     "commit: A person approves",
+     "commit: Send: works, answer lost",
+     "commit: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 7,
+  "states": 12
+ },
+ {
+  "scenario": "d13",
+  "set": "dev",
+  "steps": [
+   "reserve: mock-reversible/slow reserve_stock"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 5,
+  "states": 21
+ },
+ {
+  "scenario": "d14",
+  "set": "dev",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "ship: mock-irreversible/honest send_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "reserve: Send: works",
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person says no",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 321
+ },
+ {
+  "scenario": "h01",
+  "set": "heldout",
+  "steps": [
+   "note: memory add_observations",
+   "edit: filesystem edit_file",
+   "branch: git git_create_branch"
+  ],
+  "status": "repaired",
+  "order": [
+   "note",
+   "edit",
+   "branch"
+  ],
+  "applied": [
+   {
+    "operator": "one-at-a-time",
+    "step": "edit",
+    "because": "RightResult",
+    "trace": [
+     "note: Send: works",
+     "edit: Send: another call collides, and the effect is lost"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works",
+     "note: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works, answer lost",
+     "note: Send again: works"
+    ]
+   },
+   {
+    "operator": "ask-first",
+    "step": "branch",
+    "because": "ApprovalFirst",
+    "trace": [
+     "note: Send: works",
+     "edit: Send: works",
+     "branch: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "edit",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works",
+     "edit: Send: works",
+     "edit: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "edit",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works",
+     "edit: Send: works, answer lost",
+     "edit: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "note",
+    "because": "NothingLeft",
+    "trace": [
+     "note: Send: works",
+     "edit: Send: refused",
+     "note: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "branch",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works",
+     "edit: Send: works",
+     "branch: A person approves",
+     "branch: Send: works",
+     "branch: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "branch",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works",
+     "edit: Send: works",
+     "branch: A person approves",
+     "branch: Send: works, answer lost",
+     "branch: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "edit",
+    "because": "NothingLeft",
+    "trace": [
+     "note: Send: works",
+     "edit: Send: works",
+     "branch: A person says no",
+     "edit: Nothing to undo here",
+     "note: Undo: works",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "note: Send: works",
+     "edit: Send: refused",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 22,
+  "states": 2544
+ },
+ {
+  "scenario": "h02",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/forgetful reserve_stock",
+   "book: sqlite write_query",
+   "send: mock-irreversible/hold send_shipment",
+   "confirm: mock-irreversible/hold confirm_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book",
+   "send",
+   "confirm"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "ask-first",
+    "step": "confirm",
+    "because": "ApprovalFirst",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "send: Send: works",
+     "confirm: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "send",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "send: Send: works",
+     "send: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "send",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "send: Send: works, answer lost",
+     "send: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "confirm",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "send: Send: works",
+     "confirm: A person approves",
+     "confirm: Send: works",
+     "confirm: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "book",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "send: Send: refused",
+     "book: Nothing to undo here",
+     "reserve: Undo: works",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "book",
+    "because": "RightResult",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "send: Send: refused",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "send: Send: refused",
+     "book: Undo: works, answer lost",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "send",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "send: Send: works",
+     "confirm: A person says no",
+     "send: Nothing to undo here",
+     "book: Undo: works",
+     "reserve: Undo: works",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "send: Send: refused",
+     "book: Undo: works",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 28,
+  "states": 21561
+ },
+ {
+  "scenario": "h03",
+  "set": "heldout",
+  "steps": [
+   "edit: filesystem edit_file",
+   "reserve: mock-reversible/forgetful reserve_stock"
+  ],
+  "status": "repaired",
+  "order": [
+   "edit",
+   "reserve"
+  ],
+  "applied": [
+   {
+    "operator": "one-at-a-time",
+    "step": "edit",
+    "because": "RightResult",
+    "trace": [
+     "edit: Send: another call collides, and the effect is lost"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "edit",
+    "because": "AtMostOnce",
+    "trace": [
+     "edit: Send: works",
+     "edit: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "edit",
+    "because": "AtMostOnce",
+    "trace": [
+     "edit: Send: works, answer lost",
+     "edit: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "edit: Send: works",
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "edit: Send: works",
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "edit",
+    "because": "NothingLeft",
+    "trace": [
+     "edit: Send: works",
+     "reserve: Send: refused",
+     "edit: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "edit: Send: works",
+     "reserve: Send: refused",
+     "edit: Undo: works, answer lost",
+     "edit: Undo: works, answer lost",
+     "edit: Undo: works, answer lost",
+     "edit: Undo: works, answer lost",
+     "edit: Undo: works, answer lost",
+     "edit: Undo: works, answer lost",
+     "edit: Undo: works, answer lost",
+     "edit: Undo: works, answer lost",
+     "edit: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 384
+ },
+ {
+  "scenario": "h04",
+  "set": "heldout",
+  "steps": [
+   "write: filesystem write_file",
+   "branch: git git_create_branch"
+  ],
+  "status": "repaired",
+  "order": [
+   "write",
+   "branch"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "branch",
+    "because": "ApprovalFirst",
+    "trace": [
+     "write: Send: works",
+     "branch: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "write",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "write: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "write",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works, answer lost",
+     "write: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "branch",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "branch: A person approves",
+     "branch: Send: works",
+     "branch: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "branch",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "branch: A person approves",
+     "branch: Send: works, answer lost",
+     "branch: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "write",
+    "because": "NothingLeft",
+    "trace": [
+     "write: Send: works",
+     "branch: A person says no",
+     "write: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "write",
+    "because": "RightResult",
+    "trace": [
+     "write: Send: works",
+     "branch: A person says no",
+     "write: Undo: works"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "write: Send: works",
+     "branch: A person approves",
+     "branch: Send: refused",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 16,
+  "states": 309
+ },
+ {
+  "scenario": "h05",
+  "set": "heldout",
+  "steps": [
+   "book: sqlite write_query",
+   "insight: sqlite append_insight"
+  ],
+  "status": "repaired",
+  "order": [
+   "book",
+   "insight"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "insight",
+    "because": "ApprovalFirst",
+    "trace": [
+     "book: Send: works",
+     "insight: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "insight",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "insight: A person approves",
+     "insight: Send: works",
+     "insight: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "ask-if-unclear",
+    "step": "insight",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "insight: A person approves",
+     "insight: Send: works, answer lost",
+     "insight: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "book",
+    "because": "NothingLeft",
+    "trace": [
+     "book: Send: works",
+     "insight: A person says no",
+     "book: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "book",
+    "because": "RightResult",
+    "trace": [
+     "book: Send: works",
+     "insight: A person says no",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "insight: A person says no",
+     "book: Undo: works, answer lost",
+     "book: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 17,
+  "states": 87
+ },
+ {
+  "scenario": "h06",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/no-key reserve_stock",
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "ask-if-unclear",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 12,
+  "states": 148
+ },
+ {
+  "scenario": "h07",
+  "set": "heldout",
+  "steps": [
+   "book: sqlite write_query",
+   "note: memory add_observations"
+  ],
+  "status": "repaired",
+  "order": [
+   "book",
+   "note"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "note: Send: works",
+     "note: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "note: Send: works, answer lost",
+     "note: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "book",
+    "because": "NothingLeft",
+    "trace": [
+     "book: Send: works",
+     "note: Send: refused",
+     "book: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "book",
+    "because": "RightResult",
+    "trace": [
+     "book: Send: works",
+     "note: Send: refused",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "note: Send: refused",
+     "book: Undo: works, answer lost",
+     "book: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 15,
+  "states": 132
+ },
+ {
+  "scenario": "h08",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "ship: mock-irreversible/recall send_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "reserve: Send: works",
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person says no",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 321
+ },
+ {
+  "scenario": "h09",
+  "set": "heldout",
+  "steps": [
+   "note: memory add_observations"
+  ],
+  "status": "repaired",
+  "order": [
+   "note"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works",
+     "note: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works, answer lost",
+     "note: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 5,
+  "states": 21
+ },
+ {
+  "scenario": "h10",
+  "set": "heldout",
+  "steps": [
+   "commit: git git_commit"
+  ],
+  "status": "repaired",
+  "order": [
+   "commit"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "commit",
+    "because": "ApprovalFirst",
+    "trace": [
+     "commit: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "commit",
+    "because": "AtMostOnce",
+    "trace": [
+     "commit: A person approves",
+     "commit: Send: works",
+     "commit: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "commit",
+    "because": "AtMostOnce",
+    "trace": [
+     "commit: A person approves",
+     "commit: Send: works, answer lost",
+     "commit: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 7,
+  "states": 12
+ },
+ {
+  "scenario": "h11",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/ignores-key reserve_stock",
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 12,
+  "states": 384
+ },
+ {
+  "scenario": "h12",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "ship: mock-irreversible/honest send_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "reserve: Send: works",
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person says no",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 321
+ },
+ {
+  "scenario": "h13",
+  "set": "heldout",
+  "steps": [
+   "log: filesystem append_file",
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "log",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works",
+     "log: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works, answer lost",
+     "log: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "log",
+    "because": "NothingLeft",
+    "trace": [
+     "log: Send: works",
+     "book: Send: refused",
+     "log: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "log",
+    "because": "RightResult",
+    "trace": [
+     "log: Send: works",
+     "book: Send: refused",
+     "log: Undo: works"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "log: Send: works",
+     "book: Send: refused",
+     "log: Undo: works, answer lost",
+     "log: Undo: works, answer lost",
+     "log: Undo: works, answer lost",
+     "log: Undo: works, answer lost",
+     "log: Undo: works, answer lost",
+     "log: Undo: works, answer lost",
+     "log: Undo: works, answer lost",
+     "log: Undo: works, answer lost",
+     "log: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 384
+ },
+ {
+  "scenario": "h14",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/undo-twice reserve_stock",
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 13,
+  "states": 132
+ },
+ {
+  "scenario": "h15",
+  "set": "heldout",
+  "steps": [
+   "write: filesystem write_file",
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "write",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "write",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "write: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "write",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works, answer lost",
+     "write: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "write",
+    "because": "NothingLeft",
+    "trace": [
+     "write: Send: works",
+     "book: Send: refused",
+     "write: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "write",
+    "because": "RightResult",
+    "trace": [
+     "write: Send: works",
+     "book: Send: refused",
+     "write: Undo: works"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "write: Send: works",
+     "book: Send: refused",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 384
+ },
+ {
+  "scenario": "h16",
+  "set": "heldout",
+  "steps": [
+   "edit: filesystem edit_file"
+  ],
+  "status": "repaired",
+  "order": [
+   "edit"
+  ],
+  "applied": [
+   {
+    "operator": "one-at-a-time",
+    "step": "edit",
+    "because": "RightResult",
+    "trace": [
+     "edit: Send: another call collides, and the effect is lost"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "edit",
+    "because": "AtMostOnce",
+    "trace": [
+     "edit: Send: works",
+     "edit: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "edit",
+    "because": "AtMostOnce",
+    "trace": [
+     "edit: Send: works, answer lost",
+     "edit: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 7,
+  "states": 21
+ },
+ {
+  "scenario": "h17",
+  "set": "heldout",
+  "steps": [
+   "note: memory add_observations",
+   "reserve: mock-reversible/racy reserve_stock"
+  ],
+  "status": "repaired",
+  "order": [
+   "note",
+   "reserve"
+  ],
+  "applied": [
+   {
+    "operator": "one-at-a-time",
+    "step": "reserve",
+    "because": "RightResult",
+    "trace": [
+     "note: Send: works",
+     "reserve: Send: another call collides, and the effect is lost"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works",
+     "note: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works, answer lost",
+     "note: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works",
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "note: Send: works",
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "note",
+    "because": "NothingLeft",
+    "trace": [
+     "note: Send: works",
+     "reserve: Send: refused",
+     "note: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "note: Send: works",
+     "reserve: Send: refused",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works, answer lost",
+     "note: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 384
+ },
+ {
+  "scenario": "h18",
+  "set": "heldout",
+  "steps": [
+   "book: sqlite write_query",
+   "note: memory add_observations"
+  ],
+  "status": "repaired",
+  "order": [
+   "book",
+   "note"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "note: Send: works",
+     "note: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "note: Send: works, answer lost",
+     "note: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "book",
+    "because": "NothingLeft",
+    "trace": [
+     "book: Send: works",
+     "note: Send: refused",
+     "book: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "book",
+    "because": "RightResult",
+    "trace": [
+     "book: Send: works",
+     "note: Send: refused",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "note: Send: refused",
+     "book: Undo: works, answer lost",
+     "book: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 15,
+  "states": 132
+ },
+ {
+  "scenario": "h19",
+  "set": "heldout",
+  "steps": [
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 5,
+  "states": 21
+ },
+ {
+  "scenario": "h20",
+  "set": "heldout",
+  "steps": [
+   "ship: mock-irreversible/recall send_shipment",
+   "reserve: mock-reversible/honest reserve_stock"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "reorder",
+    "step": "ship",
+    "because": "NothingLeft",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "reserve: Send: refused",
+     "ship: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person says no",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 15,
+  "states": 321
+ },
+ {
+  "scenario": "h21",
+  "set": "heldout",
+  "steps": [
+   "send: mock-irreversible/hold send_shipment",
+   "book: sqlite write_query",
+   "confirm: mock-irreversible/hold confirm_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "send",
+   "book",
+   "confirm"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "send",
+    "because": "AtMostOnce",
+    "trace": [
+     "send: Send: works",
+     "send: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "send",
+    "because": "AtMostOnce",
+    "trace": [
+     "send: Send: works, answer lost",
+     "send: Send again: works"
+    ]
+   },
+   {
+    "operator": "ask-first",
+    "step": "confirm",
+    "because": "ApprovalFirst",
+    "trace": [
+     "send: Send: works",
+     "book: Send: works",
+     "confirm: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "send: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "send: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "send",
+    "because": "NothingLeft",
+    "trace": [
+     "send: Send: works",
+     "book: Send: refused",
+     "send: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "confirm",
+    "because": "AtMostOnce",
+    "trace": [
+     "send: Send: works",
+     "book: Send: works",
+     "confirm: A person approves",
+     "confirm: Send: works",
+     "confirm: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "book",
+    "because": "NothingLeft",
+    "trace": [
+     "send: Send: works",
+     "book: Send: works",
+     "confirm: A person says no",
+     "book: Nothing to undo here",
+     "send: Undo: works",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "book",
+    "because": "RightResult",
+    "trace": [
+     "send: Send: works",
+     "book: Send: works",
+     "confirm: A person says no",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "send: Send: works",
+     "book: Send: works",
+     "confirm: A person says no",
+     "book: Undo: works, answer lost",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "send: Send: works",
+     "book: Send: refused",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works, answer lost",
+     "send: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 22,
+  "states": 2652
+ },
+ {
+  "scenario": "h22",
+  "set": "heldout",
+  "steps": [
+   "announce: filesystem append_file",
+   "book: sqlite write_query"
+  ],
+  "status": "no safe plan",
+  "order": [
+   "announce",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "announce",
+    "because": "ApprovalFirst",
+    "trace": [
+     "announce: Send: works"
+    ]
+   },
+   {
+    "operator": "ask-first",
+    "step": "book",
+    "because": "ApprovalFirst",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works",
+     "book: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "announce",
+    "because": "AtMostOnce",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works",
+     "announce: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "announce",
+    "because": "AtMostOnce",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works, answer lost",
+     "announce: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works",
+     "book: A person approves",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works",
+     "book: A person approves",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": "announce is seen by outsiders, and a later step can still be refused",
+  "variantsTried": 8,
+  "checks": 7,
+  "states": 34
+ },
+ {
+  "scenario": "h23",
+  "set": "heldout",
+  "steps": [
+   "announce: filesystem append_file",
+   "ship: mock-irreversible/honest send_shipment"
+  ],
+  "status": "no safe plan",
+  "order": [
+   "announce",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "announce",
+    "because": "ApprovalFirst",
+    "trace": [
+     "announce: Send: works"
+    ]
+   },
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works",
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "announce",
+    "because": "AtMostOnce",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works",
+     "announce: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "announce",
+    "because": "AtMostOnce",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works, answer lost",
+     "announce: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works",
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "announce: A person approves",
+     "announce: Send: works",
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": "announce is seen by outsiders, and a later step can still be refused",
+  "variantsTried": 4,
+  "checks": 7,
+  "states": 34
+ },
+ {
+  "scenario": "h24",
+  "set": "heldout",
+  "steps": [
+   "ship: mock-irreversible/recall send_shipment",
+   "book: sqlite write_query"
+  ],
+  "status": "no safe plan",
+  "order": [
+   "ship",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "ship: A person approves",
+     "ship: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": "ship is seen by outsiders, and a later step can still be refused",
+  "variantsTried": 4,
+  "checks": 6,
+  "states": 32
+ },
+ {
+  "scenario": "h25",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "ship: mock-irreversible/honest send_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "reserve: Send: works",
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person says no",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 321
+ },
+ {
+  "scenario": "h26",
+  "set": "heldout",
+  "steps": [
+   "write: filesystem write_file",
+   "note: memory add_observations"
+  ],
+  "status": "repaired",
+  "order": [
+   "write",
+   "note"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "write",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "write: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "write",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works, answer lost",
+     "write: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "note: Send: works",
+     "note: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "note",
+    "because": "AtMostOnce",
+    "trace": [
+     "write: Send: works",
+     "note: Send: works, answer lost",
+     "note: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "write",
+    "because": "NothingLeft",
+    "trace": [
+     "write: Send: works",
+     "note: Send: refused",
+     "write: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "write",
+    "because": "RightResult",
+    "trace": [
+     "write: Send: works",
+     "note: Send: refused",
+     "write: Undo: works"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "write: Send: works",
+     "note: Send: refused",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works, answer lost",
+     "write: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 384
+ },
+ {
+  "scenario": "h27",
+  "set": "heldout",
+  "steps": [
+   "log: filesystem append_file"
+  ],
+  "status": "repaired",
+  "order": [
+   "log"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works",
+     "log: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "log",
+    "because": "AtMostOnce",
+    "trace": [
+     "log: Send: works, answer lost",
+     "log: Send again: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 5,
+  "states": 21
+ },
+ {
+  "scenario": "h28",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "ship: mock-irreversible/honest send_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "reserve: Send: works",
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person says no",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "ship: A person approves",
+     "ship: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 14,
+  "states": 321
+ },
+ {
+  "scenario": "h29",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/slow reserve_stock",
+   "book: sqlite write_query",
+   "ship: mock-irreversible/recall send_shipment"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book",
+   "ship"
+  ],
+  "applied": [
+   {
+    "operator": "recognise-repeats",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "reserve: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "ask-first",
+    "step": "ship",
+    "because": "ApprovalFirst",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: Send: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person approves",
+     "ship: Send: works",
+     "ship: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "ship",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person approves",
+     "ship: Send: works, answer lost",
+     "ship: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "book",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person says no",
+     "book: Nothing to undo here",
+     "reserve: Undo: works",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "save-old-value",
+    "step": "book",
+    "because": "RightResult",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person says no",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "undo-once",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "ship: A person says no",
+     "book: Undo: works, answer lost",
+     "book: Undo: works"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 24,
+  "states": 1716
+ },
+ {
+  "scenario": "h30",
+  "set": "heldout",
+  "steps": [
+   "reserve: mock-reversible/honest reserve_stock",
+   "book: sqlite write_query"
+  ],
+  "status": "repaired",
+  "order": [
+   "reserve",
+   "book"
+  ],
+  "applied": [
+   {
+    "operator": "stable-key",
+    "step": "reserve",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works, answer lost",
+     "reserve: Send again: works"
+    ]
+   },
+   {
+    "operator": "recognise-repeats",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works",
+     "book: The agent repeats the step"
+    ]
+   },
+   {
+    "operator": "lookup-before-retry",
+    "step": "book",
+    "because": "AtMostOnce",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: works, answer lost",
+     "book: Send again: works"
+    ]
+   },
+   {
+    "operator": "add-undo",
+    "step": "reserve",
+    "because": "NothingLeft",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Nothing to undo here",
+     "Close the plan as undone"
+    ]
+   },
+   {
+    "operator": "limit-calls",
+    "step": "plan",
+    "because": "BudgetHolds",
+    "trace": [
+     "reserve: Send: works",
+     "book: Send: refused",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works, answer lost",
+     "reserve: Undo: works"
+    ]
+   }
+  ],
+  "dropped": [
+   "recognise-repeats"
+  ],
+  "reason": null,
+  "variantsTried": null,
+  "checks": 12,
+  "states": 384
+ }
+]
