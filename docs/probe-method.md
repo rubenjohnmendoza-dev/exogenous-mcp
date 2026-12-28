@@ -123,4 +123,9 @@ If the harness turns out to have a mistake after step 3, the whole run is repeat
 
 ## Changes
 
-None yet.
+**Before the data was collected** (development used only the mocks):
+
+1. A `slow` profile was added to `mock-reversible`, which commits 300 ms late. It shows that the harness waits for a commit. There are now 8 reversible profiles and 12 in total.
+2. The `no-key` profile no longer has a lookup. Without that, no mock tested the answer "has no lookup".
+3. **R2 is skipped for `append_insight`.** Its notes live in the memory of one process, so two processes share nothing. The field says `n/a`.
+4. The harness stops a server process at once when a trial ends. The state has settled by then.
