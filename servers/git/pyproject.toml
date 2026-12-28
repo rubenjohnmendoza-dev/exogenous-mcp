@@ -1,0 +1,5 @@
+[project]
+name = "probe-git"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = ["mcp-server-git==2026.12.25"]

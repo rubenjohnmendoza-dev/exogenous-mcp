@@ -3,3 +3,6 @@ formal/states/
 __pycache__/
 .env*
 node_modules/
+node_modules/
+.sandbox/
+.venv/
