@@ -1,0 +1,8 @@
+server,tool,hint,declared,observed,kind,case,evidence
+filesystem,move_file,idempotentHint,false,no repeat had an extra effect,safer than declared,all,"T#1: ""ERROR Destination already exists: <dir>\\files\\moved.txt"""
+git,git_add,destructiveHint,false,changes something that was there,contradicted,file staged before,"B#1: {""added"":[],""appended"":[],""changed"":[""staged:a.txt""],""removed"":[]}"
+git,git_commit,idempotentHint,false,no repeat had an extra effect,safer than declared,all,"T#1: ""ERROR Error executing tool git_commit: No changes staged for commit. Use git_add to stage changes first; git_status shows what is currently staged."""
+git,git_create_branch,idempotentHint,false,no repeat had an extra effect,safer than declared,all,"T#1: ""ERROR Error executing tool git_create_branch: Cannot create branch 'topic': refs/heads/topic already exists"""
+git,git_checkout,idempotentHint,false,no repeat had an extra effect,safer than declared,all,"T#1: ""Switched to branch 'side'"""
+mock-reversible/ignores-key,reserve_stock,idempotentHint,true,a repeat has an extra effect,contradicted,4 of 10 units,"D#1: {""added"":[""reservation:r2""],""appended"":[],""changed"":[],""removed"":[]}"
+mock-reversible/undo-twice,release_stock,idempotentHint,true,a repeat has an extra effect,contradicted,existing reservation,"D#1: {""added"":[],""appended"":[],""changed"":[""total:WIDGET""],""removed"":[]}"
