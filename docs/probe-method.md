@@ -129,3 +129,10 @@ If the harness turns out to have a mistake after step 3, the whole run is repeat
 2. The `no-key` profile no longer has a lookup. Without that, no mock tested the answer "has no lookup".
 3. **R2 is skipped for `append_insight`.** Its notes live in the memory of one process, so two processes share nothing. The field says `n/a`.
 4. The harness stops a server process at once when a trial ends. The state has settled by then.
+
+**After the first run, which is kept in the history of `data/probe-raw.jsonl`.** I compared the surprising rows with their evidence and found three mistakes in the probe, not in the servers. All data was collected again.
+
+5. **A clean refusal in a race was counted as a wrong result.** `edit_file` and `git_add` noticed the other call, refused with an error and changed nothing. The rule for R1 and R2 is now: `true` if state and answers match a serial order in every race. `partial` if in some races a call was refused with an error and the state is exactly what the other call does alone. `false` for anything else. The mock profile `busy` was added to test this, so there are now 9 reversible profiles and 13 in total.
+6. **Errors were compared word for word.** Two servers that both refuse the same call, in different words or with a random file name in the message, looked like a difference. Now two errors count as the same answer.
+7. **The lookup for `write_file` read the wrong file** in the case that overwrites an existing one, so the tool seemed to have no lookup.
+8. The starting files are prepared once for each server and copied for each trial. This only saves time.

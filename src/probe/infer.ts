@@ -38,7 +38,7 @@ export function inferTool(tool: Declared, all: Trial[]): Contract {
   const undo: Value = undone.every(Boolean) ? true : undone.some(Boolean) ? "partial" : false;
   const race = (trial: string): Value => {
     const r = of(trial);
-    return r.length === 0 ? "n/a" : r.some((x) => !x.facts["stateFits"]) ? false : r.some((x) => !x.facts["answersFit"]) ? "partial" : true;
+    return r.length === 0 ? "n/a" : r.some((x) => !x.facts["stateFits"] && !x.facts["refusedCleanly"]) ? false : r.some((x) => !x.facts["answersFit"]) ? "partial" : true;
   };
   const finds = cases.map((c) => { const f = agree(of("Q", c), "finds"); return f === "varies" ? f : Array.isArray(f) && f.length > 0 && agree(of("Q", c), "readsOnly") === true; });
   const answers = new Set(cases.map((c) => agree(of("T", c), "retryAnswer")));

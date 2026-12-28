@@ -1,9 +1,10 @@
 /** mock-reversible: invented stock reservations. Usage: node reversible.ts <profile> <state file>
  *  Each profile is one way in which a server can keep or break its promises. */
 import type { Tool } from "@modelcontextprotocol/sdk/types.js";
+import { closeSync, openSync, rmSync } from "node:fs";
 import { fail, object, ok, serve, sleep, Store } from "./store.ts";
 
-export const REVERSIBLE = ["honest", "no-key", "ignores-key", "forgetful", "racy", "undo-fails", "undo-twice", "slow"] as const;
+export const REVERSIBLE = ["honest", "no-key", "ignores-key", "forgetful", "racy", "undo-fails", "undo-twice", "slow", "busy"] as const;
 export type ReversibleProfile = (typeof REVERSIBLE)[number];
 interface Reservation { id: string; order: string; sku: string; quantity: number }
 export interface Stock { total: Record<string, number>; reservations: Reservation[]; released: Reservation[]; next: number; keys: Record<string, { id?: string; refused?: string }> }
@@ -50,6 +51,12 @@ if (import.meta.main) {
     }
     if (tool !== "reserve_stock") return fail("NO_SUCH_TOOL");
     if (profile === "slow") await sleep(300);
+    if (profile === "busy") {
+      // Not a bug: it takes one call at a time and says so.
+      const mark = `${file}.busy`;
+      try { closeSync(openSync(mark, "wx")); } catch { return fail("BUSY"); }
+      try { await sleep(80); return answer(db.change((s) => reserve(s, a))); } finally { rmSync(mark, { force: true }); }
+    }
     if (profile === "racy") {
       // The bug: decide on an old copy, wait, and write it back.
       const s = db.read(), r = reserve(s, a);

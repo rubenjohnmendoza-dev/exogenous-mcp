@@ -29,6 +29,7 @@ const truth: Record<string, Truth> = {
   "mock-reversible/undo-twice reserve_stock": { ...plain, undo_repeat_safe: false },
   "mock-reversible/undo-twice release_stock": { ...release, duplicate_effect_on_retry_without_key: true, late_duplicate_changes_state: true },
   "mock-reversible/slow reserve_stock": plain,
+  "mock-reversible/busy reserve_stock": { ...plain, serializable_under_concurrency: "partial", serializable_across_processes: "partial" },
   "mock-irreversible/honest send_shipment": outside,
   "mock-irreversible/early-notice send_shipment": { ...outside, externally_observable_before_commit: true },
   "mock-irreversible/recall send_shipment": { ...plain, externally_observable_before_commit: false, compensation_recall_safe: false },
@@ -37,12 +38,12 @@ const truth: Record<string, Truth> = {
   "mock-irreversible/hold recall_shipment": quiet,
   "mock-irreversible/hold confirm_shipment": quiet,
 };
-for (const p of ["honest", "ignores-key", "forgetful", "racy", "slow"]) truth[`mock-reversible/${p} release_stock`] = release;
+for (const p of ["honest", "ignores-key", "forgetful", "racy", "slow", "busy"]) truth[`mock-reversible/${p} release_stock`] = release;
 
 test("the probe finds the true contract of every mock profile", async () => {
   TIMES.repeats = 1; TIMES.races = 2;
   const rows = await probe(MOCKS, sandbox()), found = infer(rows);
-  assert.equal(new Set(found.map((c) => c.server)).size, 12);
+  assert.equal(new Set(found.map((c) => c.server)).size, 13);
   for (const c of found) {
     const { server, tool, official: _, ...contract } = c, id = `${server} ${tool}`;
     if (id === "mock-reversible/undo-fails release_stock") { assert.equal(c.probed, false, "a tool that always fails can't be probed"); continue; }

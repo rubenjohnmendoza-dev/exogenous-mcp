@@ -1,7 +1,7 @@
 /** Runs the trials in docs/probe-method.md and writes down what happened. Decides nothing about contracts. */
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { ElicitRequestSchema, type CallToolResult, type Tool } from "@modelcontextprotocol/sdk/types.js";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { Counterparty, readNotices } from "../mocks/counterparty.ts";
 import { diff, same, type Diff, type State } from "./oracle.ts";
@@ -18,6 +18,15 @@ export type Row = Trial | Declared;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const DAY = 86_400_000;
+
+/** Every trial starts from the same files. They are prepared once for each server and then copied. */
+const seeds = new Map<string, string>();
+function seeded(spec: ServerSpec, root: string, dir: string): void {
+  const k = `${root} ${spec.id}`;
+  let from = seeds.get(k);
+  if (!from) { from = mkdtempSync(join(root, "s-")); spec.seed(from); seeds.set(k, from); }
+  cpSync(from, dir, { recursive: true });
+}
 
 interface Open { client: Client; wire: FaultyTransport }
 async function open(spec: ServerSpec, dir: string): Promise<Open> {
@@ -39,14 +48,14 @@ const send = async (o: Open, c: Call): Promise<CallToolResult> => {
 export function plain(r: CallToolResult | undefined, dir: string): string {
   const text = r ? (r.isError ? "ERROR " : "") + r.content.map((c) => (c.type === "text" ? c.text : c.type)).join("\n") : "NO ANSWER", full = resolve(dir);
   return [full, full.replaceAll("\\", "\\\\"), full.replaceAll("\\", "/")].reduce((t, p) => t.replaceAll(p, "<dir>"), text)
-    .replace(/\b[0-9a-f]{40}\b|\b(?=[0-9a-f]*\d)[0-9a-f]{7,12}\b/g, "<hash>").replace(/\d{4}-\d\d-\d\d[T ][\d:.]+(?:Z| ?[+-]\d\d:?\d\d)?/g, "<time>").slice(0, 600);
+    .replace(/\b(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b/g, "<hash>").replace(/\d{4}-\d\d-\d\d[T ][\d:.]+(?:Z| ?[+-]\d\d:?\d\d)?/g, "<time>").slice(0, 600);
 }
 
 interface Stage extends Open { dir: string; second?: Open; a: Call; b?: Call; setup: CallToolResult[]; s0: State; look(): Promise<State>; settle(): Promise<State>; reopen(): Promise<void> }
 
 async function stage<T>(spec: ServerSpec, c: Case, root: string, opt: { conflict?: boolean; second?: boolean }, body: (s: Stage) => Promise<T>): Promise<T> {
   const dir = mkdtempSync(join(root, "t-"));
-  spec.seed(dir);
+  seeded(spec, root, dir);
   let main = await open(spec, dir), second: Open | undefined;
   try {
     const setup: CallToolResult[] = [];
@@ -66,6 +75,9 @@ async function stage<T>(spec: ServerSpec, c: Case, root: string, opt: { conflict
     rmSync(dir, { recursive: true, force: true, maxRetries: 40, retryDelay: 50 });
   }
 }
+
+/** Two answers agree if both are errors, in whatever words, or if both say the same. */
+export const agrees = (a: string, b: string): boolean => (a.startsWith("ERROR ") && b.startsWith("ERROR ")) || a === b;
 
 const effect = (d: Diff) => d.added.length + d.appended.length + d.changed.length + d.removed.length > 0;
 
@@ -142,17 +154,20 @@ export async function probeTool(spec: ServerSpec, t: ToolSpec, tool: Tool, root:
         const x = await send(s, aFirst ? s.a : s.b!), y = await send(s, aFirst ? s.b! : s.a);
         return { state: await s.settle(), answers: (aFirst ? [x, y] : [y, x]).map((r) => plain(r, s.dir)) };
       })));
+      // What each call does alone. If a server refuses one of two calls, the state must be what the other one does.
+      const alone = await Promise.all([true, false].map((first) => stage(spec, c, root, { conflict: true }, async (s) => { await send(s, first ? s.a : s.b!); return s.settle(); })));
       const race = (trial: string, second: boolean) => run(trial, RACES, { conflict: true, second }, async (s) => {
         const answers = (await Promise.all([send(s, s.a), send(s.second ?? s, s.b!)])).map((r) => plain(r, s.dir)), state = await s.settle();
-        const fits = serial.filter((x) => same(x.state, state)), full = fits.some((x) => x.answers.join("\0") === answers.join("\0"));
-        return { facts: { stateFits: fits.length > 0, answersFit: full }, evidence: { answers, ...(full ? {} : { serialAnswers: serial.map((x) => x.answers), fromSerial: serial.map((x) => diff(x.state, state)) }) } };
+        const fits = serial.filter((x) => same(x.state, state)), full = fits.some((x) => x.answers.every((y, i) => agrees(y, answers[i]!)));
+        const failed = answers.map((x) => x.startsWith("ERROR ")), refused = (failed[0] && failed[1] && same(s.s0, state)) || (failed[0] && !failed[1] && same(alone[1]!, state)) || (failed[1] && !failed[0] && same(alone[0]!, state)) || false;
+        return { facts: { stateFits: fits.length > 0, answersFit: full, refusedCleanly: refused }, evidence: { answers, ...(full ? {} : { serialAnswers: serial.map((x) => x.answers), fromSerial: serial.map((x) => diff(x.state, state)) }) } };
       });
       await race("R1", false);
       if (spec.shared?.(t.tool) ?? true) await race("R2", true);
     }
 
     await run("Q", REPEATS, {}, async (s) => {
-      const calls = t.lookups(s.dir), ask = async () => { const r: string[] = []; for (const q of calls) r.push(plain(await send(s, q), s.dir)); return r; };
+      const calls = t.lookups(s.dir, c.name), ask = async () => { const r: string[] = []; for (const q of calls) r.push(plain(await send(s, q), s.dir)); return r; };
       const before = await ask(), again = await ask(), untouched = same(s.s0, await s.settle());
       await send(s, s.a); const mid = await s.settle(), after = await ask(), still = same(mid, await s.settle());
       return { facts: { finds: calls.filter((_, i) => before[i] === again[i] && before[i] !== after[i]).map((q) => q.name), readsOnly: untouched && still }, evidence: { asked: calls.map((q) => q.name) } };

@@ -24,7 +24,7 @@ export interface Case {
   /** For servers with a key: a call that is refused, and what makes the reason disappear. */
   refusal?: { call: Call; clear(dir: string): void };
 }
-export interface ToolSpec { tool: string; lookups(dir: string): Call[]; cases: Case[] }
+export interface ToolSpec { tool: string; lookups(dir: string, name: string): Call[]; cases: Case[] }
 export interface ServerSpec {
   id: string; package: string; version: string; official: boolean;
   start(dir: string): StdioServerParameters;
@@ -41,7 +41,7 @@ const write = (dir: string, f: string, text: string) => writeFileSync(join(dir, 
 
 // ---------------------------------------------------------------- filesystem
 const at = (dir: string, p: string) => join(resolve(dir), "files", p);
-const fsLook = (p: string) => (dir: string): Call[] => [{ name: "read_text_file", args: { path: at(dir, p) } }, { name: "list_directory", args: { path: at(dir, ".") } }];
+const fsLook = (p: string) => (dir: string, name: string): Call[] => [{ name: "read_text_file", args: { path: at(dir, p === "new.txt" && name === "existing file" ? "a.txt" : p) } }, { name: "list_directory", args: { path: at(dir, ".") } }];
 const fsTool = (tool: string, look: string, cases: Case[]): ToolSpec => ({ tool, lookups: fsLook(look), cases });
 const wf = (dir: string, p: string, content: string): Call => ({ name: "write_file", args: { path: at(dir, p), content } });
 const edit = (dir: string, oldText: string, newText: string): Call => ({ name: "edit_file", args: { path: at(dir, "a.txt"), edits: [{ oldText, newText }] } });
@@ -174,7 +174,7 @@ const reversible = (profile: (typeof REVERSIBLE)[number]): ServerSpec => ({
   tools: [
     { tool: "reserve_stock", lookups: () => [{ name: "get_reservations", args: { order: "O-1" } }], cases: [
       {
-        name: "4 of 10 units", call: () => ({ name: "reserve_stock", args: reserveArgs("O-1", 4) }), conflict: () => ({ name: "reserve_stock", args: reserveArgs("O-2", 7) }),
+        name: "4 of 10 units", call: () => ({ name: "reserve_stock", args: reserveArgs("O-1", 4) }), conflict: () => ({ name: "reserve_stock", args: reserveArgs("O-2", profile === "busy" ? 5 : 7) }), // 7 is too many after 4. For "busy", both fit
         meanwhile: (_, t) => t({ name: "reserve_stock", args: reserveArgs("O-3", 1) }),
         undos: [{ calls: (_d, answer) => [{ name: "release_stock", args: { reservation_id: field(answer, "reservation_id") } }] }],
         refusal: { call: { name: "reserve_stock", args: reserveArgs("O-1", 12) }, clear: (d) => { const f = join(d, "state.json"), s = JSON.parse(readFileSync(f, "utf8")) as Stock; s.total["WIDGET"] = 20; writeFileSync(f, JSON.stringify(s)); } },

@@ -43,6 +43,8 @@ test("keys: accepted only if the same key counts once and different keys count t
 test("races: one bad race out of many is enough, and wrong answers alone are partial", () => {
   const r = (...f: [boolean, boolean][]) => one([tool(), ...swap(base(), ...f.map(([stateFits, answersFit], i) => row("R1", { stateFits, answersFit }, { repeat: i + 1 })))]).serializable_under_concurrency;
   assert.deepEqual([r([true, true], [true, true]), r([true, true], [true, false]), r([true, true], [false, false], [true, true])], [true, "partial", false]);
+  const refused = (refusedCleanly: boolean) => one([tool(), ...swap(base(), row("R1", { stateFits: false, answersFit: false, refusedCleanly }))]).serializable_under_concurrency;
+  assert.deepEqual([refused(true), refused(false)], ["partial", false], "a clean refusal isn't a wrong result");
   assert.equal(one([tool(), ...base().filter((x) => x.trial !== "R2")]).serializable_across_processes, "n/a");
 });
 

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { before, describe, test } from "node:test";
 import { Counterparty } from "../src/mocks/counterparty.ts";
-import { plain, probeTool, sandbox, TIMES, type Trial } from "../src/probe/harness.ts";
+import { agrees, plain, probeTool, sandbox, TIMES, type Trial } from "../src/probe/harness.ts";
 import { diff, same } from "../src/probe/oracle.ts";
 import { MOCKS } from "../src/probe/specs.ts";
 
@@ -37,6 +37,11 @@ describe("harness", { concurrency: true }, () => {
   test("a race that oversells is seen, and one that is decided cleanly isn't blamed", async () => {
     assert.deepEqual(all(await look("mock-reversible/racy", "reserve_stock", ["R1"]), "R1", "stateFits"), [false, false]);
     assert.deepEqual(all(await look("mock-reversible/honest", "reserve_stock", ["R1"]), "R1", "answersFit"), [true, true]);
+  });
+  test("a server that refuses one of two calls is told apart from one that gets it wrong", async () => {
+    const r = await look("mock-reversible/busy", "reserve_stock", ["R1", "R2"]);
+    for (const trial of ["R1", "R2"]) assert.deepEqual([all(r, trial, "answersFit"), all(r, trial, "refusedCleanly")].flat(), [false, false, true, true]);
+    assert.deepEqual(all(await look("mock-reversible/racy", "reserve_stock", ["R1"]), "R1", "refusedCleanly"), [false, false]);
   });
   test("a race between two server processes is seen", async () => {
     assert.deepEqual(all(await look("mock-reversible/racy", "reserve_stock", ["R2"]), "R2", "stateFits"), [false, false]);
@@ -88,9 +93,14 @@ test("answers lose folders, hashes and times, and keep everything else", () => {
   const dir = mkdtempSync(join(sandbox(), "p-")), say = (text: string, isError = false) => plain({ content: [{ type: "text", text }], isError }, dir);
   assert.equal(say(`wrote ${join(dir, "a.txt")}`).startsWith("wrote <dir>"), true);
   assert.equal(say(`hash ${"a1".repeat(20)} at 2026-12-28T10:00:00Z`), "hash <hash> at <time>");
+  assert.equal(say("rename to .mcp-56f02ff74a54383e.moving"), "rename to .mcp-<hash>.moving");
   assert.equal(say("quantity 12, reservation r1"), "quantity 12, reservation r1");
   assert.equal(say("no", true), "ERROR no");
   rmSync(dir, { recursive: true });
+});
+
+test("two errors agree in any words, and an error never agrees with a success", () => {
+  assert.deepEqual([agrees("ERROR a", "ERROR b"), agrees("a", "a"), agrees("a", "b"), agrees("ERROR a", "a")], [true, true, false, false]);
 });
 
 test("the counterparty reacts once, skips what was withdrawn before it looked, and never takes a reaction back", () => {
