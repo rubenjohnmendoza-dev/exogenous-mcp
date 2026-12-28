@@ -1,4 +1,5 @@
-/** Workflows and faults. `dev` was used while building. `heldout` is run once, after everything else is committed. */
+/** Workflows and faults. `dev` was used while building. `heldout` and `heldout2` are each run once, after they are
+ *  committed. `heldout2` was written after the first run, together with a new measure. The system was not changed in between. */
 import { append, book, branch, commit, confirm, edit, insight, note, reserve, ship, writeText, type Step } from "../plan/adapters.ts";
 
 export type Fault =
@@ -59,4 +60,19 @@ export const heldout: Scenario[] = [
   { id: "h28", about: "The network delivers a reservation to the server twice. The server accepts keys", expected: "complete", faults: [at("delivered twice to the server", "reserve")], steps: [reserve("reserve", "honest", "B28", 2), ship("ship", "honest", "B28")] },
   { id: "h29", about: "The person says no, after two steps are done", expected: "undone", personSays: "no", faults: [], steps: [reserve("reserve", "slow", "B29", 2), book("book", "ORDER-B29"), ship("ship", "recall", "B29")] },
   { id: "h30", about: "The answer to the reservation is lost, and then the booking is refused", expected: "undone", faults: [at("answer lost", "reserve")], steps: [reserve("reserve", "honest", "B30", 2), refused("book")] },
+];
+
+export const heldout2: Scenario[] = [
+  { id: "k01", about: "A refusal, and the undo's answer is lost, on a server where repeating the undo does harm", expected: "undone", faults: [at("undo answer lost", "reserve")], steps: [note("note", "wanted"), reserve("reserve", "undo-twice", "C1", 3), refused("book")] },
+  { id: "k02", about: "An old text has to come back, and the undo's answer is lost", expected: "undone", faults: [at("undo answer lost", "write")], steps: [writeText("write", "b.txt", "replaced for C2\n"), refused("book")] },
+  { id: "k03", about: "A line has to be taken back out, and the undo's answer is lost", expected: "undone", faults: [at("undo answer lost", "log")], steps: [append("log", "b.txt", "order C3 done"), refused("book")] },
+  { id: "k04", about: "Two edits, and the second one doesn't match the text", expected: "undone", faults: [], steps: [edit("edit", "one", "one (paid)"), edit("edit2", "seven", "eight")] },
+  { id: "k05", about: "Three steps, and the last one is refused", expected: "undone", faults: [], steps: [reserve("reserve", "forgetful", "C5", 4), note("note", "reserved"), refused("book")] },
+  { id: "k06", about: "A held shipment, the stock is gone, and customers are watching", expected: "undone", faults: [react], steps: [ship("send", "hold", "C6"), reserve("reserve", "ignores-key", "C6", 50), confirm("confirm", "send", "C6", { after: ["send"] })] },
+  { id: "k07", about: "The answer to a shipment that could be recalled is lost", expected: "complete", faults: [react, at("answer lost", "ship")], steps: [note("note", "packed"), ship("ship", "recall", "C7")] },
+  { id: "k08", about: "Crash after a note, before the shipment", expected: "complete", faults: [at("crash after the effect", "note")], steps: [note("note", "packed"), ship("ship", "honest", "C8")] },
+  { id: "k09", about: "An old copy of a reservation arrives late, on a server that ignores keys", expected: "complete", faults: [at("agent repeats late", "reserve")], steps: [reserve("reserve", "ignores-key", "C9", 2)] },
+  { id: "k10", about: "The person says no to a branch, after a file was replaced", expected: "undone", personSays: "no", faults: [], steps: [writeText("write", "a.txt", "replaced for C10\n"), branch("branch", "order-c10")] },
+  { id: "k11", about: "The shipment comes first, an edit is refused, and the customer has reacted", expected: "undone", faults: [react], steps: [ship("ship", "recall", "C11"), edit("edit", "seven", "eight")] },
+  { id: "k12", about: "Nothing goes wrong: reservation, note, commit", expected: "complete", faults: [], steps: [reserve("reserve", "busy", "C12", 2), note("note", "ready"), commit("commit", "order C12")] },
 ];

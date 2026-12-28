@@ -22,6 +22,8 @@ export async function runOne(s: Scenario, arm: Arm, trial: number, table: CapsTa
   const root = mkdtempSync(join(sandbox(), "b-")), world = await World.open(root, s), traces: Trace[] = [];
   try {
     const { plan, repair } = planFor(arm, s.steps, table, hints), id = `${s.id}-${arm}-${trial}`, applied = repair?.applied.map((a) => `${a.operator} (${a.step})`) ?? [];
+    const before = new Map<string, Awaited<ReturnType<World["settled"]>>>();
+    for (const x of new Set(s.steps.map((y) => y.server))) before.set(x, await world.settled(x));
     let asked = 0, mediator: Mediator | undefined, outcome: Outcome = { status: "refused to start", why: repair?.reason ?? "" };
     const t0 = performance.now();
     if (plan) for (let life = 0; ; life++) {
@@ -40,14 +42,14 @@ export async function runOne(s: Scenario, arm: Arm, trial: number, table: CapsTa
     for (const f of s.faults) if (f.kind === "agent repeats late" && mediator) {
       const step = s.steps.find((x) => x.id === f.step)!;
       await step.meanwhile!(world.context, (c) => world.use(step, c));
-      const before = await world.settled(step.server);
+      const then = await world.settled(step.server);
       world.injected.push(`${f.kind} (${f.step})`);
       await mediator.repeat(f.step);
-      repeatDidHarm ||= !same(before, await world.settled(step.server));
+      repeatDidHarm ||= !same(then, await world.settled(step.server));
     }
     const c = world.collision, collisionWrong = c ? !c.step.rival!.right(states.get(c.step.server)!, c.mine, c.theirs) : false;
     const needsPerson = (plan?.steps ?? []).filter((x) => strict(x.caps)).map((x) => x.id);
-    const g = grade({ steps: s.steps, expected: s.expected, outcome, counts, reacted: [...world.reacted], approved: mediator?.approvedSteps() ?? [], strict: needsPerson, repeatDidHarm, collisionWrong });
+    const g = grade({ steps: s.steps, expected: s.expected, outcome, counts, reacted: [...world.reacted], approved: mediator?.approvedSteps() ?? [], strict: needsPerson, repeatDidHarm, collisionWrong, asBefore: servers.every((x) => same(before.get(x)!, states.get(x)!)) });
     return { result: { scenario: s.id, arm, trial, expected: s.expected, status: outcome.status, why: outcome.why, ...g, faults: world.injected, counts, reacted: [...world.reacted], approvalsAsked: asked, repair: repair?.status ?? "", ms: Math.round(ms * 10) / 10 }, traces };
   } finally { await world.close(); }
 }
@@ -68,5 +70,5 @@ if (import.meta.main) {
   writeFileSync(out, results.map((r) => JSON.stringify(r)).join("\n") + "\n");
   writeFileSync(`data/traces-${name}.jsonl`, traces.map((r) => JSON.stringify(r)).join("\n") + "\n");
   console.log(`${results.length} runs in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
-  if (name === "dev") for (const s of list) console.log(s.id, ARMS.map((a) => { const r = results.filter((x) => x.scenario === s.id && x.arm === a), x = r[0]!; const bad = (["duplicates", "lost", "phantom", "leftover", "unapproved", "wrongRace", "falseBlock"] as const).filter((k) => r.some((y) => y[k])).map((k) => `${k}:${r.map((y) => y[k]).join("")}`); return `${a}=${x.status}${bad.length ? ` [${bad.join(" ")}]` : ""}`; }).join(" | "));
+  if (name === "dev") for (const s of list) console.log(s.id, ARMS.map((a) => { const r = results.filter((x) => x.scenario === s.id && x.arm === a), x = r[0]!; const bad = (["duplicates", "lost", "phantom", "leftover", "unapproved", "wrongRace", "notRestored", "falseBlock"] as const).filter((k) => r.some((y) => y[k])).map((k) => `${k}:${r.map((y) => y[k]).join("")}`); return `${a}=${x.status}${bad.length ? ` [${bad.join(" ")}]` : ""}`; }).join(" | "));
 }

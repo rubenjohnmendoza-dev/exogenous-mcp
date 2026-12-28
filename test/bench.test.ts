@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { runSet, type Result } from "../src/bench/run.ts";
-import { dev } from "../src/bench/scenarios.ts";
+import { dev, type Scenario } from "../src/bench/scenarios.ts";
+import { book, reserve } from "../src/plan/adapters.ts";
 import type { Arm } from "../src/plan/arms.ts";
 import type { Row } from "../src/probe/harness.ts";
 import { load } from "../src/probe/report.ts";
@@ -26,6 +27,11 @@ describe("benchmark", { concurrency: 6 }, () => {
   test("no safe plan: nothing is started", async () => {
     const r = await run("d10", "repaired");
     assert.deepEqual([r.status, r.counts["ship"], r.repair, r.falseBlock], ["refused to start", 0, "no safe plan", 1]);
+  });
+  test("an undo that is believed to be harmless when repeated creates stock from nothing, and the grading sees it", async () => {
+    const s: Scenario = { id: "t1", about: "", expected: "undone", faults: [{ kind: "undo answer lost", step: "r" }], steps: [reserve("r", "undo-twice", "T1", 2), book("b", "T", { table: "no_such_table" })] };
+    const { results } = await runSet([s], 1, 2, ["annotations", "repaired"]);
+    assert.deepEqual(results.map((r) => [r.arm, r.status, r.notRestored, r.right]), [["annotations", "undone", 1, false], ["repaired", "person", 0, true]]);
   });
   test("the person's no is respected", async () => {
     const r = await run("d14", "repaired");

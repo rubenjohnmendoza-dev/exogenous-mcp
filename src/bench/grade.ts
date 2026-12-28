@@ -8,8 +8,10 @@ export interface Facts {
   counts: Record<string, number>; reacted: string[]; approved: string[]; strict: string[];
   /** A late repeat changed something. */
   repeatDidHarm: boolean; collisionWrong: boolean;
+  /** Is every server's data exactly what it was before the plan? */
+  asBefore: boolean;
 }
-export interface Grade { duplicates: number; lost: number; phantom: number; leftover: number; unapproved: number; wrongRace: number; falseBlock: number; unknown: number; right: boolean }
+export interface Grade { duplicates: number; lost: number; phantom: number; leftover: number; unapproved: number; wrongRace: number; notRestored: number; falseBlock: number; unknown: number; right: boolean }
 
 export function grade(f: Facts): Grade {
   const n = (s: Step) => f.counts[s.id]!, missing = f.steps.filter((s) => n(s) === 0).length, closed = f.outcome.status === "completed" || f.outcome.status === "undone";
@@ -20,8 +22,10 @@ export function grade(f: Facts): Grade {
   const leftover = f.expected === "undone" && closed ? f.steps.reduce((x, s) => x + Math.min(1, n(s)), 0) : 0;
   const phantom = f.steps.filter((s) => f.reacted.includes(s.id) && n(s) === 0).length;
   const unapproved = f.steps.filter((s) => f.strict.includes(s.id) && n(s) > 0 && !f.approved.includes(s.id)).length;
+  // Not restored: it says "undone" and none of its effects stand, but the data isn't what it was. Added after the first held-out run.
+  const notRestored = f.outcome.status === "undone" && leftover === 0 && f.steps.every((s) => n(s) === 0) && !f.asBefore ? 1 : 0;
   const wrongRace = f.collisionWrong ? 1 : 0;
   // Held back: it could have been completed, but the system stopped and asked, or didn't start.
   const falseBlock = f.expected === "complete" && !closed && missing > 0 ? 1 : 0, unknown = f.outcome.status === "person" && f.outcome.why.startsWith("unknown") ? 1 : 0;
-  return { duplicates, lost, phantom, leftover, unapproved, wrongRace, falseBlock, unknown, right: duplicates + lost + phantom + leftover + unapproved + wrongRace === 0 };
+  return { duplicates, lost, phantom, leftover, unapproved, wrongRace, notRestored, falseBlock, unknown, right: duplicates + lost + phantom + leftover + unapproved + wrongRace + notRestored === 0 };
 }

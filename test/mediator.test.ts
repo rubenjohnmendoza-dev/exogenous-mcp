@@ -150,7 +150,7 @@ test("exclusive calls are marked as such, and the trace names plan, tool, contra
 });
 
 test("grading counts what is there, not what the plan says", () => {
-  const steps = [step("a"), step("b")], g = (o: Partial<Parameters<typeof grade>[0]>) => grade({ steps, expected: "complete", outcome: { status: "completed", why: "" }, counts: { a: 1, b: 1 }, reacted: [], approved: [], strict: [], repeatDidHarm: false, collisionWrong: false, ...o });
+  const steps = [step("a"), step("b")], g = (o: Partial<Parameters<typeof grade>[0]>) => grade({ steps, expected: "complete", outcome: { status: "completed", why: "" }, counts: { a: 1, b: 1 }, reacted: [], approved: [], strict: [], repeatDidHarm: false, collisionWrong: false, asBefore: false, ...o });
   assert.equal(g({}).right, true);
   assert.equal(g({ counts: { a: 3, b: 1 } }).duplicates, 2);
   assert.equal(g({ repeatDidHarm: true }).duplicates, 1);
@@ -162,7 +162,7 @@ test("grading counts what is there, not what the plan says", () => {
   const undone = { expected: "undone" as const, outcome: { status: "undone" as const, why: "" } };
   assert.equal(g({ ...undone, counts: { a: 1, b: 0 } }).leftover, 1);
   assert.equal(g({ ...undone, counts: { a: 0, b: 0 }, reacted: ["a"] }).phantom, 1);
-  assert.equal(g({ ...undone, counts: { a: 0, b: 0 } }).right, true);
+  assert.deepEqual([g({ ...undone, counts: { a: 0, b: 0 }, asBefore: true }).right, g({ ...undone, counts: { a: 0, b: 0 } }).notRestored, g({ ...undone, counts: { a: 1, b: 0 } }).notRestored, g({}).notRestored], [true, 1, 0, 0]);
   assert.equal(g({ reacted: ["a"] }).phantom, 0);
   assert.deepEqual([g({ strict: ["a"] }).unapproved, g({ strict: ["a"], approved: ["a"] }).unapproved], [1, 0]);
   assert.equal(g({ collisionWrong: true }).right, false);

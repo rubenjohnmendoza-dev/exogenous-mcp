@@ -66,6 +66,7 @@ const mutants: Mutant[] = [
   ["grading: late harm isn't counted", G, "(f.repeatDidHarm ? 1 : 0)", "0"],
   ["grading: lost effects are ignored", G, 'f.expected === "complete" && closed ? missing : 0', "0"],
   ["grading: phantom compensation is ignored", G, "f.reacted.includes(s.id) && n(s) === 0", "false"],
+  ["grading: an undo that restores the wrong thing is ignored", G, "&& !f.asBefore ? 1 : 0", "&& false ? 1 : 0"],
   ["grading: false blocks are ignored", G, "!closed && missing > 0 ? 1 : 0", "false ? 1 : 0"],
 ];
 await sabotage(mutants, [["test/plan.test.ts", "test/mediator.test.ts"], ["test/bench.test.ts"]], 6);
