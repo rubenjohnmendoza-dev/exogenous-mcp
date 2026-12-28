@@ -1,0 +1,32 @@
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+Running breadth-first search Model-Checking with fp 117 and seed 8244758412758900776 with 4 workers on 16 cores with 2731MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Microsoft 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file Orchestration.tla
+Parsing file Naturals.tla
+Parsing file FiniteSets.tla
+Parsing file Sequences.tla
+Parsing file TLC.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Orchestration
+Linting of module Orchestration
+Starting... (2026-12-28 10:41:01)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-28 10:41:01.
+Checking temporal properties for the current state space with 26443 total distinct states at (2026-12-28 10:41:04)
+Finished checking temporal properties in 00s at 2026-12-28 10:41:04
+Progress(13) at 2026-12-28 10:41:04: 127,380 states generated (127,380 s/min), 28,932 distinct states found (28,932 ds/min), 8,387 states left on queue.
+Progress(32) at 2026-12-28 10:41:22: 3,248,993 states generated, 438,690 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 438690 total distinct states at (2026-12-28 10:41:22)
+Finished checking temporal properties in 04s at 2026-12-28 10:41:26
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 6.7E-8
+  based on the actual fingerprints:  val = 1.6E-7
+3248993 states generated, 438690 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 32.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 4).
+Finished in 26s at (2026-12-28 10:41:26)

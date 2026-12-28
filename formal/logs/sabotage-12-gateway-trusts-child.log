@@ -1,0 +1,205 @@
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+Running breadth-first search Model-Checking with fp 95 and seed 4344453542257479459 with 1 worker on 16 cores with 910MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Microsoft 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file Orchestration.tla
+Parsing file Naturals.tla
+Parsing file FiniteSets.tla
+Parsing file Sequences.tla
+Parsing file TLC.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Orchestration
+Linting of module Orchestration
+Starting... (2026-12-28 10:40:50)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-28 10:40:50.
+Error: Invariant ApprovalFirst is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ saga = (o1 :> "idle")
+/\ approved = {}
+/\ reqs = {}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 4
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 0
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] @@
+  c2 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 2: <SpawnByOrchestrator(c1,{"ship", "recall"}) line 205, col 3 to line 208, col 106 of module Orchestration>
+/\ saga = (o1 :> "idle")
+/\ approved = {}
+/\ reqs = {}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 2
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 0
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "live",
+        scope |-> {"ship", "recall"},
+        budget |-> 2,
+        parent |-> "orch",
+        may |-> FALSE ] @@
+  c2 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 3: <Send(c1,"ship",o1) line 228, col 3 to line 233, col 99 of module Orchestration>
+/\ saga = (o1 :> "idle")
+/\ approved = {}
+/\ reqs = {[op |-> "ship", i |-> o1]}
+/\ resps = {}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 2
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 1
+/\ result = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "live",
+        scope |-> {"ship", "recall"},
+        budget |-> 1,
+        parent |-> "orch",
+        may |-> FALSE ] @@
+  c2 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 0,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+State 4: <Next line 285, col 6 to line 285, col 49 of module Orchestration>
+/\ saga = (o1 :> "idle")
+/\ approved = {}
+/\ reqs = {[op |-> "ship", i |-> o1]}
+/\ resps = {[op |-> "ship", i |-> o1, val |-> "ok"]}
+/\ log = ( o1 :>
+      [ ship |-> "none",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ parts = 0
+/\ pool = 2
+/\ part = {}
+/\ crashes = 0
+/\ up = TRUE
+/\ spent = 1
+/\ result = ( o1 :>
+      [ ship |-> "ok",
+        reserve |-> "none",
+        charge |-> "none",
+        release |-> "none",
+        refund |-> "none",
+        recall |-> "none" ] )
+/\ child = ( c1 :>
+      [ st |-> "live",
+        scope |-> {"ship", "recall"},
+        budget |-> 1,
+        parent |-> "orch",
+        may |-> FALSE ] @@
+  c2 :>
+      [ st |-> "none",
+        scope |-> {},
+        budget |-> 0,
+        parent |-> "none",
+        may |-> FALSE ] )
+/\ reacted = {}
+/\ eff = ( o1 :>
+      [ ship |-> 1,
+        reserve |-> 0,
+        charge |-> 0,
+        release |-> 0,
+        refund |-> 0,
+        recall |-> 0 ] )
+
+97 states generated, 75 distinct states found, 59 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 01s at (2026-12-28 10:40:50)
