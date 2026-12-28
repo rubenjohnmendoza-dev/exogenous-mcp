@@ -33,7 +33,7 @@ def run_variant(v):
     name, what, edits, target, conf = v
     # Only the target invariant is checked, so the trace shows the consequence and not an earlier symptom.
     # One worker makes the search breadth first, so the counterexample is as short as possible.
-    r, log = tlc(name, broken(edits), cfg(**conf, invariants=[target], prop=None, symmetry=False), 1, heap="1g", timeout=100)
+    r, log = tlc(name, broken(edits), cfg(**conf, invariants=[target], prop=None, symmetry=False), 1, heap="1g", timeout=600)
     # The same limits with the unbroken specification must pass, or the variant proves nothing.
-    c, _ = tlc(name + "-control", SPEC.read_text("utf8"), cfg(**conf, invariants=[target], prop=None), 2, heap="1500m", timeout=100)
+    c, _ = tlc(name + "-control", SPEC.read_text("utf8"), cfg(**conf, invariants=[target], prop=None), 2, heap="1500m", timeout=600)
     return dict(r, what=what, target=target, caught=r["violated"] == target, control_passes=c["passed"], control_distinct=c["distinct"]), log

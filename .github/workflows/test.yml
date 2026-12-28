@@ -1,0 +1,46 @@
+name: test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: pipx install uv==0.14.0
+      - run: npm ci --ignore-scripts
+      - run: uv sync --no-build
+        working-directory: servers/git
+      - run: uv sync --no-build
+        working-directory: servers/sqlite
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run report -- --check
+      - run: node src/bench/report.ts --check
+      - run: npm run demo
+
+  # The three longest runs are in tlc-large.yml.
+  tlc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download TLC and check it
+        run: |
+          curl -sSfL -o tools/tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+          echo "660e7b331afbf57249801377f8352d12d953c838bf94e1dedd6b4c42bc6766c8  tools/tla2tools.jar" | sha256sum -c
+      - run: java -version && nproc
+      - run: python3 formal/report.py --check
+      - run: python3 formal/check.py --quick
+      - run: python3 formal/plans.py
+      - name: The plans give the same result as the recorded one
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess
+          drop = lambda rows: [{k: v for k, v in r.items() if k != "seconds"} for r in rows]
+          old = json.loads(subprocess.run(["git", "show", "HEAD:data/plans-tlc.json"], capture_output=True, check=True).stdout)
+          assert drop(json.load(open("data/plans-tlc.json"))) == drop(old)
+          EOF

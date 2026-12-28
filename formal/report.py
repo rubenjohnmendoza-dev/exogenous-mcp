@@ -1,6 +1,6 @@
-"""Fills the tables in docs/formal-model.md from results.json.  python formal/report.py [--check]"""
+"""Fills the tables in docs/formal-model.md from results.json, and compares results.json with the logs.  python formal/report.py [--check]"""
 import hashlib, json, re, sys
-from run import HERE, ROOT, SPEC
+from run import HERE, ROOT, SPEC, facts
 
 R = json.loads((HERE / "results.json").read_text("utf8"))
 DOC = ROOT / "docs/formal-model.md"
@@ -27,12 +27,23 @@ def tables():
     return t
 
 
+def logs_differ():
+    """Every number in results.json that has a log is read from that log again."""
+    bad = []
+    for r in R["safe"] + R["liveness"] + R["sabotaged"]:
+        f = facts((HERE / "logs" / (("sabotage-" if "caught" in r else "") + r["name"] + ".log")).read_text("utf8").replace("\r\n", "\n"))
+        bad += [f"{r['name']}: {k} is {v} in the log and {r[k]} in results.json" for k, v in f.items() if r[k] != v]
+    return bad
+
+
 def main():
     s = DOC.read_text("utf8").replace("\r\n", "\n"); new = s
     for k, v in tables().items():
         new, c = re.subn(rf"(<!-- {k} -->)\n.*?(<!-- /{k} -->)", lambda m: m[1] + "\n" + v + "\n" + m[2], new, flags=re.S)
         assert c == 1, k
     if R["spec_sha256"] != hashlib.sha256(SPEC.read_text("utf8").encode()).hexdigest(): sys.exit("results.json belongs to another version of the specification. Run check.py again")
+    if bad := logs_differ(): sys.exit("\n".join(bad))
+    if "--check" in sys.argv and new == s: print(f"docs/formal-model.md matches results.json, and that matches all {len(R['safe'] + R['liveness'] + R['sabotaged'])} logs")
     if "--check" in sys.argv: sys.exit("docs/formal-model.md doesn't match results.json" if new != s else 0)
     DOC.write_text(new, "utf8", newline="\n")
 

@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "mutate": "node test/mutate.ts",
     "probe": "node src/probe/run.ts",
-    "report": "node src/probe/report.ts"
+    "report": "node src/probe/report.ts",
+    "demo": "node src/bench/demo.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3"

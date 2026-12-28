@@ -1,4 +1,4 @@
-/** node src/bench/report.ts [--check]   Fills the tables in docs/phase-c-results.md and README.md from the raw results. */
+/** node src/bench/report.ts [--check]   Fills the tables in docs/phase-c-results.md, README.md and the case study from the raw results. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { ARMS, type Arm } from "../plan/arms.ts";
 import { OPERATORS } from "../plan/repair.ts";
@@ -59,7 +59,7 @@ export function fill(doc: string, t: Record<string, string>): string {
   for (const m of doc.matchAll(/<!-- (\w+) -->/g)) if (!(m[1]! in t)) throw new Error(`There is no table ${m[1]}`);
   return Object.entries(t).reduce((d, [k, v]) => d.replace(new RegExp(`(<!-- ${k} -->)\\n[^]*?(<!-- /${k} -->)`), (_, a, b) => `${a}\n${v}\n${b}`), doc);
 }
-export const DOCS = ["docs/phase-c-results.md", "README.md"];
+export const DOCS = ["docs/phase-c-results.md", "README.md", "case-studies/05-exogenous-safe-mcp.md"];
 if (import.meta.main) {
   const check = process.argv.includes("--check"), t = tables();
   for (const d of DOCS) { const now = lf(d), next = fill(now, t); if (!check) writeFileSync(d, next); else if (now !== next) { console.error(`${d} doesn't match the raw results`); process.exitCode = 1; } }

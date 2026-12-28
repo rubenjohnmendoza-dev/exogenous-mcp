@@ -33,6 +33,16 @@ def cfg(intents=1, children=3, stock=1, budget=6, grant=3, crashes=1, partitions
     return "\n".join(out) + "\n"
 
 
+def facts(log):
+    """What a log says. Used on fresh output and on the stored logs."""
+    stats = re.findall(r"([\d,]+) states generated, ([\d,]+) distinct states found, ([\d,]+) states left", log)
+    depth = re.search(r"depth of the complete state graph search is (\d+)", log)
+    bad = re.search(r"Error: (Invariant (\w+) is violated|Action property (\w+) is violated|Deadlock reached|Temporal propert[^\n]*violated)", log)
+    num = lambda s: int(s.replace(",", ""))
+    return dict(passed="No error has been found" in log, violated=(bad and (bad[2] or bad[3] or ("Deadlock" if "Deadlock" in bad[1] else "Temporal"))) or None,
+                generated=num(stats[-1][0]) if stats else None, distinct=num(stats[-1][1]) if stats else None, queue=num(stats[-1][2]) if stats else None, depth=int(depth[1]) if depth else None)
+
+
 def tlc(name, text, config, workers, heap="3g", timeout=1500):
     """Run in a throwaway folder. Returns the facts and the cleaned log."""
     d = Path(tempfile.mkdtemp(prefix="tlc-"))
@@ -48,10 +58,4 @@ def tlc(name, text, config, workers, heap="3g", timeout=1500):
     # Paths and process IDs of this computer don't belong in the log.
     log = re.sub(r"(?m)^(Parsing file ).*[\\/]([\w]+\.tla).*$", r"\1\2", raw.replace("\r\n", "\n"))
     log = re.sub(r"(?i)[a-z]:\\[^\s\"]*\\", "", re.sub(r"\[pid: \d+\]", "", log))
-    stats = re.findall(r"([\d,]+) states generated, ([\d,]+) distinct states found, ([\d,]+) states left", log)
-    depth = re.search(r"depth of the complete state graph search is (\d+)", log)
-    bad = re.search(r"Error: (Invariant (\w+) is violated|Action property (\w+) is violated|Deadlock reached|Temporal propert[^\n]*violated)", log)
-    num = lambda s: int(s.replace(",", ""))
-    return dict(name=name, exit=code, passed="No error has been found" in log, violated=(bad and (bad[2] or bad[3] or ("Deadlock" if "Deadlock" in bad[1] else "Temporal"))) or None,
-                generated=num(stats[-1][0]) if stats else None, distinct=num(stats[-1][1]) if stats else None, queue=num(stats[-1][2]) if stats else None,
-                depth=int(depth[1]) if depth else None, seconds=round(secs, 1), workers=workers), log
+    return dict(name=name, exit=code, **facts(log), seconds=round(secs, 1), workers=workers), log

@@ -1,6 +1,6 @@
 # Formal model
 
-**Phase A of this project.** The probing, the repair and the benchmark aren't built yet, so nothing here says that any running code is safe. It says what the *design* does, within the limits below.
+**Phase A of this project.** Nothing on this page says that running code is safe. It says what the *design* does, within the limits below. The plans that the code really carries out are checked with a second specification, [Plan.tla](../formal/Plan.tla), in [Phase C](phase-c-results.md#does-the-checker-say-the-same-as-tlc).
 
 - **Specification:** [Orchestration.tla](../formal/Orchestration.tla), written in TLA+
 - **Checker:** TLC, the explicit-state model checker from [tlaplus/tlaplus](https://github.com/tlaplus/tlaplus/releases/tag/v1.8.0), release 1.8.0
@@ -11,9 +11,10 @@
 [Download TLC](../tools/README.md) first. It needs Java 11 or later, and Python 3.11 or later for the scripts.
 
 ```sh
-python formal/check.py --quick   # sabotaged variants, step orders and liveness, about a minute
-python formal/check.py           # also the large runs
-python formal/report.py --check  # does this page match the results?
+python formal/check.py --quick   # all but the three longest runs, about a minute. Compares with the recorded results
+python formal/check.py --only safe-2-delegation   # one of the long runs
+python formal/check.py           # everything, about nine minutes on 16 threads. Writes the results again
+python formal/report.py --check  # do this page, the results and the logs agree?
 ```
 
 For each run, the script writes a configuration file and starts TLC like this:
@@ -92,7 +93,7 @@ All the invariants above were checked in every run.
 | [liveness-without-fairness](../formal/logs/liveness-without-fairness.log) | Violated, as expected | 85,651 | 4 s |
 <!-- /liveness -->
 
-The second run leaves the assumptions out, to show that the property depends on them.
+The second run leaves the assumptions out, to show that the property depends on them. It stops at the first violation, and with several workers that point differs a little each time. A repeat of the whole check on 28 December 2026 gave the same verdict and the same counts for all other runs.
 
 ## Results: broken on purpose
 
@@ -119,7 +120,7 @@ Each variant changes one rule in a throwaway copy. TLC then has to find a violat
 Three to read first:
 
 - [06](counterexamples/06-ship-before-charge.md) and [13](counterexamples/13-ship-before-charge-prompt-news.md): the parcel is announced, the charge is refused, and the recall comes after the counterparty has acted. In 13 the news is never late, so the problem isn't only a matter of timing.
-- [10](counterexamples/10-refusals-not-remembered.md): a server says "no", the order is closed, and then an old copy of the same request arrives and works. It means that a server's key must also remember refusals. Phase B will probe for that.
+- [10](counterexamples/10-refusals-not-remembered.md): a server says "no", the order is closed, and then an old copy of the same request arrives and works. It means that a server's key must also remember refusals. Phase B probes for that. It found the fault in a mock server that has it, and no official tool that takes a key at all.
 - [07](counterexamples/07-budget-returned-on-death.md): giving a dead child's budget back looks fair, but nobody knows how much it had already used.
 
 ## When no safe order exists
@@ -167,4 +168,4 @@ A model that can't reach the interesting situations would pass everything. TLC w
 - **Time isn't modelled.** There are no deadlines or expiring keys.
 - **Message loss** is a step of its own in one run. In the others a lost message is one that never arrives, which allows the same effects.
 - **TLC compares fingerprints of states.** Each log gives its estimate of the chance that two states were confused.
-- **Nothing connects this model to code yet.** That link is Phase C.
+- **This model isn't the code.** No tool compares the two. The rules were carried over into the plan checker and the mediator by hand, and Phase C tests those separately.
