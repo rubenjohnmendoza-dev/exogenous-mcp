@@ -9,6 +9,8 @@ sha256sum tools/tla2tools.jar
 
 The checksum has to be `649f217632db06cd5ae2f6e4fc82a0ea0872e6471f7b6b59fe19a3e02db5abdf` (4,515,345 bytes, TLC 2026.12.31.003343, revision 209da27).
 
+**Keep the old file if you have it.** The one pinned on 28 December 2026 made the recorded results, and the address above no longer serves it. The author keeps a copy in the local `tools` folder, which Git ignores.
+
 **If it differs, upstream has built the file again.** The v1.8.0 release is updated in place, so its address doesn't always give the same file. Don't just change the checksum. Compare the new file with the old one, run `python formal/check.py --quick` and `python formal/plans.py` with it, and change the pin only if the results are the same.
 
 | Pinned | Checksum | Revision | What was checked |
