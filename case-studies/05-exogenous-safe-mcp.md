@@ -53,7 +53,7 @@ The [README](../README.md#how-it-works) has the diagram.
 | change the state when a repeat arrives late | **23 of 23** |
 
 - **The hints on idempotency were honest, but narrow.** Each one held for a repeat right away. None held for a late one.
-- **Work can be lost silently.** When two agents each started their own server, `edit_file` told both "success" in 3 of 10 races, and one edit was gone.
+- **Work can be lost silently.** When two agents each started their own server, `edit_file` told both "success" in 3 of 10 races, and one edit was gone. That was [already known upstream](../docs/probe-results.md#prior-art-and-upstream-status), and the probe reproduced it.
 
 ## Benchmark results
 

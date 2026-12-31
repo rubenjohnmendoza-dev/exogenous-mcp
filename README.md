@@ -51,7 +51,7 @@ flowchart LR
 2. **[Probe](docs/probe-results.md).** What do real tools do when calls are repeated, lost, raced or undone? 2,218 trials on 23 write tools of four official MCP servers and on mock servers:
    - **0 of 23** accept an idempotency key. 22 of 23 have a lookup that notices the effect.
    - Every `idempotentHint: true` held for a prompt repeat. A *late* repeat changed the state for **23 of 23** tools.
-   - When two agents each start their own server, `edit_file` can report success twice and lose one edit.
+   - When two agents each start their own server, `edit_file` can report success twice and lose one edit. That was [already known upstream](docs/probe-results.md#prior-art-and-upstream-status).
 3. **[Repair and benchmark](docs/phase-c-results.md).** A checker looks for a way in which the plan goes wrong, and one of 11 operators answers it. All 56 workflows were unsafe as given: 52 were repaired, and 4 have no safe plan. TLC agreed with the checker on all 112 plans.
 
 There is no language model in the probe, the rules or the benchmark.

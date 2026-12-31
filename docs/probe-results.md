@@ -60,6 +60,15 @@ Tools that aren't listed behaved in all their races as if the calls had come one
 - **`edit_file`:** in the wrong results, *both* calls reported success, and one of the two edits was gone. In the refused ones, the server noticed the other change and said so.
 - **`git_merge`:** one merge worked. The other reported that it was aborted "and the repository is unchanged", but its file was left in the folder and in the index. The file of the merge that *worked* was missing from the index, which Git treats as a staged deletion. This was the same in all 7 wrong results.
 
+### Prior art and upstream status
+
+Added on 31 December 2026, three days after the probe. I should have searched the upstream tracker first. **The lost edit isn't a discovery of this project:** the probe reproduced it on the pinned version.
+
+- **`edit_file`:** reported in [#5856](https://github.com/modelcontextprotocol/servers/issues/5856). [#5902](https://github.com/modelcontextprotocol/servers/pull/5902) fixed it inside one process, and made a call between two processes fail if the file has changed since it was read. That narrows the gap without closing it. [#5903](https://github.com/modelcontextprotocol/servers/issues/5903) was closed by documenting the limit ([#5920](https://github.com/modelcontextprotocol/servers/pull/5920)), and the maintainers said that no lock across processes will be built. The pinned 2.6.0 includes both changes.
+- **`git_merge`:** [#5755](https://github.com/modelcontextprotocol/servers/issues/5755) is related, but it is about an untrusted process that changes the working tree, not two ordinary merges. It was closed as not planned, under the trusted-repository model in [#5839](https://github.com/modelcontextprotocol/servers/issues/5839). I found no report of the wrong index or the "unchanged" message, and I haven't filed one. A search can miss things.
+- **`memory`:** two processes once discarded each other's writes ([#4797](https://github.com/modelcontextprotocol/servers/issues/4797)). The server now has a lock, and its tools had no wrong races here.
+- **Security:** [v2.7.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0) fixed 20 advisories in `mcp-server-git` 2026.12.5, and [v2.8.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0) adopted Git's own trust model. The pinned 2026.12.25 is newer. Nothing on this page is a security finding.
+
 ## Contracts of the official tools
 
 <!-- official -->
